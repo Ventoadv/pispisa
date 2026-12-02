@@ -210,8 +210,11 @@ figure { margin: 0; }
 .pp-hero__facts strong { display: block; font-family: var(--pp-font-head); font-size: clamp(30px, 3vw, 42px); font-weight: 700; color: var(--pp-ink); line-height: 1; }
 .pp-hero__facts span { font-size: 13px; color: var(--pp-text); }
 .pp-hero__content { position: relative; z-index: 1; }
-.pp-hero__media { position: relative; z-index: 2; }
-.pp-hero__img { will-change: left, top, width, height; }
+.pp-hero__media { position: relative; z-index: 0; }
+.pp-hero__img { position: relative; z-index: 0; will-change: left, top, width, height; }
+/* Velo chiaro che compare mentre la foto si allarga, per tenere leggibili i testi in primo piano */
+.pp-hero__img::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: var(--pp-veil, 0);
+  background: linear-gradient(90deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.75) 38%, rgba(255,255,255,0) 68%); }
 .pp-hero__img { width: 100%; max-width: 640px; margin-left: auto; }
 .pp-hero__ring { position: absolute; z-index: 2; width: 42%; height: 42%; right: -5%; top: -8%; color: var(--pp-logo-red); pointer-events: none; }
 .pp-hero__badge {

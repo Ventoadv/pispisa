@@ -200,6 +200,7 @@
       g = null;
       media.style.minHeight = '';
       ['position', 'left', 'top', 'width', 'height', 'maxWidth', 'margin', 'aspectRatio', 'webkitMaskSize', 'maskSize', 'webkitMaskPosition', 'maskPosition', 'webkitMaskImage', 'maskImage', 'zIndex'].forEach(function (k) { fig.style[k] = ''; });
+      fig.style.removeProperty('--pp-veil');
     }
     function measure() {
       reset();
@@ -222,7 +223,7 @@
       var S = g.s0 * Math.pow(g.sEnd / g.s0, p);
       var cx = lerp(OX * g.s0, g.w1 / 2, p), cy = lerp(OY * g.s0, g.h1 / 2, p);
       var st = fig.style;
-      st.position = 'absolute'; st.margin = '0'; st.maxWidth = 'none'; st.aspectRatio = 'auto'; st.zIndex = '4';
+      st.position = 'absolute'; st.margin = '0'; st.maxWidth = 'none'; st.aspectRatio = 'auto'; st.zIndex = '0';
       st.left = lerp(g.x0, g.x1, p) + 'px'; st.top = lerp(g.y0, g.y1, p) + 'px';
       st.width = w + 'px'; st.height = hh + 'px';
       var none = p >= 0.999 ? 'none' : '';
@@ -236,7 +237,7 @@
       scrollTrigger: { trigger: hero, start: 'top top', end: '+=160%', pin: true, scrub: 1, anticipatePin: 1 }
     });
     tl.to(state, { p: 1, duration: 1, ease: 'power2.inOut', onUpdate: render }, 0)
-      .to('.pp-hero__content', { y: -60, opacity: 0, duration: .4 }, 0)
+      .to(fig, { '--pp-veil': 1, duration: 1 }, 0)
       .to('.pp-hero__ring, .pp-hero__badge, .pp-scroll-hint', { opacity: 0, duration: .2 }, 0)
       .to({}, { duration: .2 });
 
