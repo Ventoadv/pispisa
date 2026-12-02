@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;1,600&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=31">
+  <link rel="stylesheet" href="assets/css/style.css?v=32">
 </head>
 <body>
 
@@ -116,6 +116,14 @@
     <a class="pp-scroll-hint" href="#servizi" aria-label="Scorri ai servizi"><span></span></a>
   </section>
 
+  <!-- Nastro di parole chiave (Elementor: Marquee / Text Path oppure container con animazione CSS) -->
+  <div class="pp-marquee" aria-hidden="true" data-el="html o marquee">
+    <div class="pp-marquee__track">
+      <span>Analisi optometrica</span><i></i><span>Contattologia</span><i></i><span>Ipovisione</span><i></i><span>Ortottica</span><i></i><span>Test aberrometrico</span><i></i><span>Occhiali da sole</span><i></i>
+      <span>Analisi optometrica</span><i></i><span>Contattologia</span><i></i><span>Ipovisione</span><i></i><span>Ortottica</span><i></i><span>Test aberrometrico</span><i></i><span>Occhiali da sole</span><i></i>
+    </div>
+  </div>
+
   <!-- ============ 1b. CATEGORIE · carosello (Elementor: Carousel / Loop Carousel, slide = Icon Box) ============ -->
   <section class="el-section pp-cats" aria-label="Categorie" data-el="container · carosello categorie">
     <div class="pp-container">
@@ -174,14 +182,6 @@
       </div>
     </div>
   </section>
-
-  <!-- Nastro di parole chiave (Elementor: Marquee / Text Path oppure container con animazione CSS) -->
-  <div class="pp-marquee" aria-hidden="true" data-el="html o marquee">
-    <div class="pp-marquee__track">
-      <span>Analisi optometrica</span><i></i><span>Contattologia</span><i></i><span>Ipovisione</span><i></i><span>Ortottica</span><i></i><span>Test aberrometrico</span><i></i><span>Occhiali da sole</span><i></i>
-      <span>Analisi optometrica</span><i></i><span>Contattologia</span><i></i><span>Ipovisione</span><i></i><span>Ortottica</span><i></i><span>Test aberrometrico</span><i></i><span>Occhiali da sole</span><i></i>
-    </div>
-  </div>
 
   <!-- ============ 2. SERVIZI · carosello a scroll orizzontale ============ -->
   <section class="el-section pp-services" id="servizi" data-el="container · classe pp-hscroll (pin + scroll orizzontale via GSAP)">
@@ -556,6 +556,6 @@
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
-<script src="assets/js/main.js?v=38"></script>
+<script src="assets/js/main.js?v=39"></script>
 </body>
 </html>
