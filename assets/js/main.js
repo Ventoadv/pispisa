@@ -176,13 +176,81 @@
     gsap.to(obj, { v: end, duration: 2, ease: 'power2.out', delay: 1, onUpdate: function () { el.textContent = Math.round(obj.v) + suffix; } });
   });
 
-  /* HERO: parallax in uscita */
-  gsap.to('.pp-hero__img', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: '.pp-hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.fromTo('.pp-hero__img img', { scale: 1 }, { scale: 1.15, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.pp-hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('.pp-hero__ring', { yPercent: -35, ease: 'none', scrollTrigger: { trigger: '.pp-hero', start: 'top top', end: 'bottom top', scrub: 1.2 } });
+  /* HERO: navigazione immersiva.
+     La sezione resta ferma (pin) e, scorrendo, la foto dentro la maschera del logo
+     si allarga fino a riempire lo schermo: il riquadro cresce fino al viewport e la
+     maschera "O'" si ingrandisce attorno al centro della O finché scompare. */
+  var heroMM = gsap.matchMedia();
+  /* Tablet e mobile: la hero è più alta dello schermo (testo sotto la foto), quindi solo parallax */
+  heroMM.add('(max-width: 1024px)', function () {
+    gsap.to('.pp-hero__img', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: '.pp-hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.fromTo('.pp-hero__img img', { scale: 1 }, { scale: 1.15, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.pp-hero', start: 'top top', end: 'bottom top', scrub: true } });
+  });
+  heroMM.add('(min-width: 1025px)', function () {
+    var hero = document.querySelector('.pp-hero');
+    var media = document.querySelector('.pp-hero__media');
+    var fig = document.querySelector('.pp-hero__img');
+    if (!hero || !media || !fig) return;
+    // Centro e raggio della "O" nel viewBox di logo-mask.svg (83 -22 160 160), in frazioni del lato
+    var OX = (182.545 - 83) / 160, OY = (58.425 + 22) / 160, OR = 58.4 / 160;
+    var g = null, state = { p: 0 };
+    var lerp = function (a, b, t) { return a + (b - a) * t; };
+
+    function reset() {
+      g = null;
+      media.style.minHeight = '';
+      ['position', 'left', 'top', 'width', 'height', 'maxWidth', 'margin', 'aspectRatio', 'webkitMaskSize', 'maskSize', 'webkitMaskPosition', 'maskPosition', 'webkitMaskImage', 'maskImage', 'zIndex'].forEach(function (k) { fig.style[k] = ''; });
+    }
+    function measure() {
+      reset();
+      var m = media.getBoundingClientRect(), h = hero.getBoundingClientRect();
+      var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+      media.style.minHeight = m.height + 'px';
+      g = {
+        x0: fig.offsetLeft, y0: fig.offsetTop, s0: fig.offsetWidth,
+        // Il viewport, in coordinate del contenitore, quando la hero è bloccata in cima
+        x1: -m.left, y1: h.top - m.top, w1: vw, h1: vh
+      };
+      // Lato finale della maschera: la O deve coprire anche gli angoli dello schermo
+      g.sEnd = (Math.hypot(vw, vh) / 2) / OR * 1.08;
+      render();
+    }
+    function render() {
+      if (!g) return;
+      var p = state.p;
+      var w = lerp(g.s0, g.w1, p), hh = lerp(g.s0, g.h1, p);
+      var S = g.s0 * Math.pow(g.sEnd / g.s0, p);
+      var cx = lerp(OX * g.s0, g.w1 / 2, p), cy = lerp(OY * g.s0, g.h1 / 2, p);
+      var st = fig.style;
+      st.position = 'absolute'; st.margin = '0'; st.maxWidth = 'none'; st.aspectRatio = 'auto'; st.zIndex = '4';
+      st.left = lerp(g.x0, g.x1, p) + 'px'; st.top = lerp(g.y0, g.y1, p) + 'px';
+      st.width = w + 'px'; st.height = hh + 'px';
+      var none = p >= 0.999 ? 'none' : '';
+      st.webkitMaskImage = st.maskImage = none;
+      st.webkitMaskSize = st.maskSize = S + 'px ' + S + 'px';
+      st.webkitMaskPosition = st.maskPosition = (cx - OX * S) + 'px ' + (cy - OY * S) + 'px';
+    }
+
+    var tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: hero, start: 'top top', end: '+=160%', pin: true, scrub: 1, anticipatePin: 1 }
+    });
+    tl.to(state, { p: 1, duration: 1, ease: 'power2.inOut', onUpdate: render }, 0)
+      .to('.pp-hero__content', { y: -60, opacity: 0, duration: .4 }, 0)
+      .to('.pp-hero__ring, .pp-hero__badge, .pp-scroll-hint', { opacity: 0, duration: .2 }, 0)
+      .to({}, { duration: .2 });
+
+    ScrollTrigger.addEventListener('refreshInit', reset);
+    ScrollTrigger.addEventListener('refresh', measure);
+    measure();
+    return function () {
+      ScrollTrigger.removeEventListener('refreshInit', reset);
+      ScrollTrigger.removeEventListener('refresh', measure);
+      reset();
+    };
+  });
   gsap.fromTo('.pp-hero__ring', { y: -10 }, { y: 10, duration: 3.6, ease: 'sine.inOut', repeat: -1, yoyo: true });
   gsap.fromTo('.pp-hero__ring', { x: -6 }, { x: 6, duration: 5.2, ease: 'sine.inOut', repeat: -1, yoyo: true });
-  gsap.to('.pp-hero__content', { yPercent: -10, opacity: .3, ease: 'none', scrollTrigger: { trigger: '.pp-hero', start: 'center center', end: 'bottom top', scrub: true } });
 
   /* Header: riflesso del vetro che segue il puntatore */
   var pill = document.querySelector('.pp-header__inner');
