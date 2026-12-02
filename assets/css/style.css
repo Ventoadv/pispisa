@@ -536,3 +536,4 @@ html { overflow-x: clip; }
   .pp-cats__item { width: 66vw; max-width: 280px; }
   .pp-cats__icon svg { width: 56px; height: 56px; }
 }
+.pp-hero__title .pp-accent { white-space: nowrap; }
