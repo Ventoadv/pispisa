@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Design system · Icone — Pispisa L'ottico</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=28">
+  <style>
+    body { background: var(--pp-white); }
+    .ds { max-width: var(--pp-container); margin: 0 auto; padding: 64px var(--pp-gutter) 96px; }
+    .ds h1 { font-size: clamp(32px, 4vw, 48px); margin-bottom: 12px; }
+    .ds h2 { font-size: 22px; margin: 56px 0 8px; }
+    .ds p.lead { color: var(--pp-text); max-width: 64ch; }
+    .ds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; margin-top: 24px; }
+    .ds-item { border: 1px solid var(--pp-line); border-radius: var(--pp-radius-sm); padding: 24px 16px 16px; text-align: center; }
+    .ds-item svg { width: 48px; height: 48px; color: var(--pp-red); }
+    .ds-item strong { display: block; font-family: var(--pp-font-head); font-size: 15px; color: var(--pp-ink); margin-top: 14px; }
+    .ds-item code { display: block; font-size: 12px; color: var(--pp-text); margin-top: 4px; }
+    .ds-sizes { display: flex; gap: 32px; align-items: end; flex-wrap: wrap; margin-top: 24px; }
+    .ds-sizes svg { color: var(--pp-ink); }
+    .ds-dark { background: var(--pp-black); border-radius: var(--pp-radius); padding: 32px; display: flex; gap: 32px; flex-wrap: wrap; margin-top: 24px; }
+    .ds-dark svg { width: 40px; height: 40px; color: var(--pp-white); }
+    .ds-dark svg:nth-child(odd) { color: var(--pp-red); }
+  </style>
+</head>
+<body>
+  <main class="ds">
+    <h1>Icone</h1>
+    <p class="lead">Griglia 24×24, tratto 1,8 px con terminazioni arrotondate, colore <code>currentColor</code> (in Elementor: colore Primario globale). File singoli in <code>assets/icons/</code>, sprite in <code>assets/icons/icons.svg</code>: <code>&lt;svg&gt;&lt;use href="assets/icons/icons.svg#ic-occhiali-sole"/&gt;&lt;/svg&gt;</code>.</p>
+
+    <h2>Sezioni prodotti e servizi</h2>
+    <div class="ds-grid">
+      <div class="ds-item"><svg aria-hidden="true"><use href="assets/icons/icons.svg#ic-occhiali-vista"/></svg><strong>Occhiali da vista</strong><code>ic-occhiali-vista</code></div>
+      <div class="ds-item"><svg aria-hidden="true"><use href="assets/icons/icons.svg#ic-occhiali-sole"/></svg><strong>Occhiali da sole</strong><code>ic-occhiali-sole</code></div>
+      <div class="ds-item"><svg aria-hidden="true"><use href="assets/icons/icons.svg#ic-occhiali-sport"/></svg><strong>Occhiali sportivi</strong><code>ic-occhiali-sport</code></div>
+      <div class="ds-item"><svg aria-hidden="true"><use href="assets/icons/icons.svg#ic-lenti-contatto"/></svg><strong>Lenti a contatto</strong><code>ic-lenti-contatto</code></div>
+      <div class="ds-item"><svg aria-hidden="true"><use href="assets/icons/icons.svg#ic-laboratorio"/></svg><strong>Laboratorio di ottica</strong><code>ic-laboratorio</code></div>
+      <div class="ds-item"><svg aria-hidden="true"><use href="assets/icons/icons.svg#ic-esame-vista"/></svg><strong>Esame della vista</strong><code>ic-esame-vista</code></div>
+    </div>
+
+    <h2>Servizi (esistenti)</h2>
+    <div class="ds-grid">
+      <div class="ds-item"><svg aria-hidden="true"><use href="assets/icons/icons.svg#ic-optometria"/></svg><strong>Optometria</strong><code>ic-optometria</code></div>
+      <div class="ds-item"><svg aria-hidden="true"><use href="assets/icons/icons.svg#ic-contattologia"/></svg><strong>Contattologia</strong><code>ic-contattologia</code></div>
+      <div class="ds-item"><svg aria-hidden="true"><use href="assets/icons/icons.svg#ic-myocare"/></svg><strong>MyoCare</strong><code>ic-myocare</code></div>
+      <div class="ds-item"><svg aria-hidden="true"><use href="assets/icons/icons.svg#ic-ipovisione"/></svg><strong>Ipovisione</strong><code>ic-ipovisione</code></div>
+      <div class="ds-item"><svg aria-hidden="true"><use href="assets/icons/icons.svg#ic-ortottica"/></svg><strong>Ortottica</strong><code>ic-ortottica</code></div>
+      <div class="ds-item"><svg aria-hidden="true"><use href="assets/icons/icons.svg#ic-occhiali"/></svg><strong>Occhiali</strong><code>ic-occhiali</code></div>
+      <div class="ds-item"><svg aria-hidden="true"><use href="assets/icons/icons.svg#ic-assistenza"/></svg><strong>Assistenza</strong><code>ic-assistenza</code></div>
+      <div class="ds-item"><svg aria-hidden="true"><use href="assets/icons/icons.svg#ic-accessori"/></svg><strong>Accessori</strong><code>ic-accessori</code></div>
+      <div class="ds-item"><svg aria-hidden="true"><use href="assets/icons/icons.svg#ic-pin"/></svg><strong>Indirizzo</strong><code>ic-pin</code></div>
+      <div class="ds-item"><svg aria-hidden="true"><use href="assets/icons/icons.svg#ic-clock"/></svg><strong>Orari</strong><code>ic-clock</code></div>
+    </div>
+
+    <h2>Dimensioni</h2>
+    <div class="ds-sizes">
+      <svg width="16" height="16" aria-hidden="true"><use href="assets/icons/icons.svg#ic-occhiali-sole"/></svg>
+      <svg width="24" height="24" aria-hidden="true"><use href="assets/icons/icons.svg#ic-occhiali-sole"/></svg>
+      <svg width="32" height="32" aria-hidden="true"><use href="assets/icons/icons.svg#ic-occhiali-sole"/></svg>
+      <svg width="48" height="48" aria-hidden="true"><use href="assets/icons/icons.svg#ic-occhiali-sole"/></svg>
+      <svg width="64" height="64" aria-hidden="true"><use href="assets/icons/icons.svg#ic-occhiali-sole"/></svg>
+    </div>
+
+    <h2>Su fondo scuro</h2>
+    <div class="ds-dark">
+      <svg aria-hidden="true"><use href="assets/icons/icons.svg#ic-occhiali-vista"/></svg>
+      <svg aria-hidden="true"><use href="assets/icons/icons.svg#ic-occhiali-sole"/></svg>
+      <svg aria-hidden="true"><use href="assets/icons/icons.svg#ic-occhiali-sport"/></svg>
+      <svg aria-hidden="true"><use href="assets/icons/icons.svg#ic-lenti-contatto"/></svg>
+      <svg aria-hidden="true"><use href="assets/icons/icons.svg#ic-laboratorio"/></svg>
+      <svg aria-hidden="true"><use href="assets/icons/icons.svg#ic-esame-vista"/></svg>
+    </div>
+  </main>
+</body>
+</html>

@@ -52,6 +52,15 @@ Caricare in *Elementor > Codice personalizzato* (fine `<body>`): GSAP 3.12, Scro
 
 ## Icone
 File SVG in `assets/icons/`. In Elementor usare il widget Icona o Icon Box con "Carica SVG", colore = Primario globale.
+Anteprima di tutte le icone (design system): `icone.html`.
+
+Icone delle sezioni prodotti e servizi:
+- `ic-occhiali-vista.svg` · Occhiali da vista
+- `ic-occhiali-sole.svg` · Occhiali da sole
+- `ic-occhiali-sport.svg` · Occhiali sportivi
+- `ic-lenti-contatto.svg` · Lenti a contatto
+- `ic-laboratorio.svg` · Laboratorio di ottica
+- `ic-esame-vista.svg` · Esame della vista
 
 ## Da fornire / verificare
 - Foto reali (le immagini in `assets/img/*.jpg` sono segnaposto con l'etichetta del soggetto previsto).

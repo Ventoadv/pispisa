@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;1,600&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=30">
+  <link rel="stylesheet" href="assets/css/style.css?v=31">
 </head>
 <body>
 
@@ -114,6 +114,65 @@
       </div>
     </div>
     <a class="pp-scroll-hint" href="#servizi" aria-label="Scorri ai servizi"><span></span></a>
+  </section>
+
+  <!-- ============ 1b. CATEGORIE · carosello (Elementor: Carousel / Loop Carousel, slide = Icon Box) ============ -->
+  <section class="el-section pp-cats" aria-label="Categorie" data-el="container · carosello categorie">
+    <div class="pp-container">
+      <div class="pp-cats__head">
+        <p class="pp-eyebrow" data-el="text-editor">Le nostre categorie</p>
+        <div class="pp-cats__nav">
+          <button class="pp-cats__btn" type="button" data-dir="-1" aria-label="Categorie precedenti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button class="pp-cats__btn" type="button" data-dir="1" aria-label="Categorie successive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="pp-cats__viewport">
+        <ul class="pp-cats__track" data-el="carousel (slide = icon box)">
+          <li class="pp-cats__item">
+            <a class="pp-cats__card" href="#servizi">
+              <span class="pp-cats__icon" data-el="icon (SVG: assets/icons/ic-occhiali-vista.svg)"><svg aria-hidden="true"><use href="assets/icons/icons.svg#ic-occhiali-vista"/></svg></span>
+              <span class="pp-cats__text"><strong>Occhiali da vista</strong><span>Montature e lenti su misura</span></span>
+              <span class="pp-cats__arrow" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li class="pp-cats__item">
+            <a class="pp-cats__card" href="#servizi">
+              <span class="pp-cats__icon" data-el="icon (SVG: assets/icons/ic-occhiali-sole.svg)"><svg aria-hidden="true"><use href="assets/icons/icons.svg#ic-occhiali-sole"/></svg></span>
+              <span class="pp-cats__text"><strong>Occhiali da sole</strong><span>Protezione UV e grandi marchi</span></span>
+              <span class="pp-cats__arrow" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li class="pp-cats__item">
+            <a class="pp-cats__card" href="#servizi">
+              <span class="pp-cats__icon" data-el="icon (SVG: assets/icons/ic-occhiali-sport.svg)"><svg aria-hidden="true"><use href="assets/icons/icons.svg#ic-occhiali-sport"/></svg></span>
+              <span class="pp-cats__text"><strong>Occhiali sportivi</strong><span>Lenti graduate per ogni sport</span></span>
+              <span class="pp-cats__arrow" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li class="pp-cats__item">
+            <a class="pp-cats__card" href="#servizi">
+              <span class="pp-cats__icon" data-el="icon (SVG: assets/icons/ic-lenti-contatto.svg)"><svg aria-hidden="true"><use href="assets/icons/icons.svg#ic-lenti-contatto"/></svg></span>
+              <span class="pp-cats__text"><strong>Lenti a contatto</strong><span>Prova gratuita e controlli</span></span>
+              <span class="pp-cats__arrow" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li class="pp-cats__item">
+            <a class="pp-cats__card" href="#servizi">
+              <span class="pp-cats__icon" data-el="icon (SVG: assets/icons/ic-laboratorio.svg)"><svg aria-hidden="true"><use href="assets/icons/icons.svg#ic-laboratorio"/></svg></span>
+              <span class="pp-cats__text"><strong>Laboratorio di ottica</strong><span>Montaggio e riparazioni in sede</span></span>
+              <span class="pp-cats__arrow" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li class="pp-cats__item">
+            <a class="pp-cats__card" href="#servizi">
+              <span class="pp-cats__icon" data-el="icon (SVG: assets/icons/ic-esame-vista.svg)"><svg aria-hidden="true"><use href="assets/icons/icons.svg#ic-esame-vista"/></svg></span>
+              <span class="pp-cats__text"><strong>Esame della vista</strong><span>Analisi optometrica completa</span></span>
+              <span class="pp-cats__arrow" aria-hidden="true"></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <!-- Nastro di parole chiave (Elementor: Marquee / Text Path oppure container con animazione CSS) -->
@@ -497,6 +556,6 @@
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
-<script src="assets/js/main.js?v=37"></script>
+<script src="assets/js/main.js?v=38"></script>
 </body>
 </html>

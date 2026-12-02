@@ -377,3 +377,28 @@
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
 })();
+
+/* ---------- Categorie: frecce del carosello ---------- */
+(function () {
+  var vp = document.querySelector('.pp-cats__viewport');
+  if (!vp) return;
+  var btns = document.querySelectorAll('.pp-cats__btn');
+  function step() {
+    var item = vp.querySelector('.pp-cats__item');
+    return item ? item.getBoundingClientRect().width + 16 : 300;
+  }
+  function update() {
+    var max = vp.scrollWidth - vp.clientWidth - 2;
+    btns.forEach(function (b) {
+      b.disabled = b.dataset.dir === '-1' ? vp.scrollLeft <= 2 : vp.scrollLeft >= max;
+    });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      vp.scrollBy({ left: step() * Number(b.dataset.dir), behavior: 'smooth' });
+    });
+  });
+  vp.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
