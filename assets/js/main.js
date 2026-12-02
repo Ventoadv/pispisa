@@ -197,6 +197,11 @@
     if (!hero || !media || !fig) return;
     // Centro e raggio della "O" nel viewBox di logo-mask.svg (83 -22 160 160), in frazioni del lato
     var OX = (182.545 - 83) / 160, OY = (58.425 + 22) / 160, OR = 58.4 / 160;
+    // Specchio nella foto (hero-specchio, 2500×1574): centro e raggio in frazioni di larghezza/altezza
+    var IMG_A = 2500 / 1574, MU = 0.771, MV = 0.4575, MR = 0.1525;
+    // transform-origin dell'immagine (vedi CSS .pp-hero__img img)
+    var TO_X = 0.635, TO_Y = 0.457;
+    var img = fig.querySelector('img');
     var g = null, state = { p: 0 };
     var lerp = function (a, b, t) { return a + (b - a) * t; };
 
@@ -205,6 +210,15 @@
       media.style.minHeight = '';
       ['position', 'left', 'top', 'width', 'height', 'maxWidth', 'margin', 'aspectRatio', 'webkitMaskSize', 'maskSize', 'webkitMaskPosition', 'maskPosition', 'webkitMaskImage', 'maskImage', 'zIndex'].forEach(function (k) { fig.style[k] = ''; });
       fig.style.removeProperty('--pp-veil');
+    }
+    /* Posizione e raggio dello specchio dentro un riquadro w×h, con object-fit: cover,
+       object-position: 100% 50% e il transform (traslazione %, scala) applicato all'immagine */
+    function mirror(w, h, s, xp, yp) {
+      var Wi = Math.max(w, h * IMG_A), Hi = Wi / IMG_A;
+      var ox = w - Wi, oy = (h - Hi) / 2;
+      var px = ox + MU * Wi, py = oy + MV * Hi;
+      var tx = TO_X * w, ty = TO_Y * h;
+      return { x: tx + (px - tx) * s + xp / 100 * w, y: ty + (py - ty) * s + yp / 100 * h, r: MR * Hi * s };
     }
     function measure() {
       reset();
@@ -216,16 +230,24 @@
         // Il viewport, in coordinate del contenitore, quando la hero è bloccata in cima
         x1: -m.left, y1: h.top - m.top, w1: vw, h1: vh
       };
-      // Lato finale della maschera: la O deve coprire anche gli angoli dello schermo
-      g.sEnd = (Math.hypot(vw, vh) / 2) / OR * 1.08;
+      // Rapporto tra lato della maschera e raggio dello specchio: a riposo la O coincide con il bordo dello specchio
+      var m0 = mirror(g.s0, g.s0, HERO_FRAME.scale, HERO_FRAME.xPercent, HERO_FRAME.yPercent);
+      g.k = g.s0 / m0.r;
+      // A fine corsa la O, centrata sullo specchio, deve coprire anche l'angolo più lontano dello schermo
+      var m1 = mirror(vw, vh, 1, 0, 0);
+      var far = Math.max(Math.hypot(m1.x, m1.y), Math.hypot(vw - m1.x, m1.y), Math.hypot(m1.x, vh - m1.y), Math.hypot(vw - m1.x, vh - m1.y));
+      g.grow = (far / OR * 1.05) / (m1.r * g.k);
       render();
     }
     function render() {
       if (!g) return;
       var p = state.p;
       var w = lerp(g.s0, g.w1, p), hh = lerp(g.s0, g.h1, p);
-      var S = g.s0 * Math.pow(g.sEnd / g.s0, p);
-      var cx = lerp(OX * g.s0, g.w1 / 2, p), cy = lerp(OY * g.s0, g.h1 / 2, p);
+      var s = lerp(HERO_FRAME.scale, 1, p), xp = lerp(HERO_FRAME.xPercent, 0, p), yp = lerp(HERO_FRAME.yPercent, 0, p);
+      if (p > 0 || !intro.isActive()) gsap.set(img, { scale: s, xPercent: xp, yPercent: yp });
+      // La maschera segue la circonferenza dello specchio e solo nell'ultimo tratto si allarga oltre
+      var mi = mirror(w, hh, s, xp, yp);
+      var S = mi.r * g.k * Math.pow(g.grow, Math.pow(p, 5));
       var st = fig.style;
       st.position = 'absolute'; st.margin = '0'; st.maxWidth = 'none'; st.aspectRatio = 'auto'; st.zIndex = '0';
       st.left = lerp(g.x0, g.x1, p) + 'px'; st.top = lerp(g.y0, g.y1, p) + 'px';
@@ -233,7 +255,7 @@
       var none = p >= 0.999 ? 'none' : '';
       st.webkitMaskImage = st.maskImage = none;
       st.webkitMaskSize = st.maskSize = S + 'px ' + S + 'px';
-      st.webkitMaskPosition = st.maskPosition = (cx - OX * S) + 'px ' + (cy - OY * S) + 'px';
+      st.webkitMaskPosition = st.maskPosition = (mi.x - OX * S) + 'px ' + (mi.y - OY * S) + 'px';
     }
 
     var tl = gsap.timeline({
@@ -241,7 +263,6 @@
       scrollTrigger: { trigger: hero, start: 'top top', end: '+=160%', pin: true, scrub: 1, anticipatePin: 1 }
     });
     tl.to(state, { p: 1, duration: 1, ease: 'power2.inOut', onUpdate: render }, 0)
-      .fromTo('.pp-hero__img img', Object.assign({}, HERO_FRAME), { xPercent: 0, yPercent: 0, scale: 1, duration: 1, ease: 'power2.inOut', immediateRender: false }, 0)
       .to(fig, { '--pp-veil': 1, duration: 1 }, 0)
       .to('.pp-scroll-hint', { opacity: 0, duration: .2 }, 0)
       .to('.pp-hero__ring', { yPercent: -35, duration: .35, ease: 'power2.inOut' }, .7)
