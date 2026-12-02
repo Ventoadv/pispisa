@@ -199,7 +199,8 @@
     var OX = (182.545 - 83) / 160, OY = (58.425 + 22) / 160, OR = 58.4 / 160;
     // Specchio nella foto (hero-specchio, 2500×1574): centro e raggio in frazioni di larghezza/altezza
     var IMG_A = 2500 / 1574, MU = 0.699, MV = 0.4575, MR = 0.1525;
-    var img = fig.querySelector('img');
+    // Tutte le foto dello slider (stessa inquadratura): si muovono insieme durante lo scroll
+    var img = Array.prototype.slice.call(fig.querySelectorAll('img'));
     var g = null, state = { p: 0 };
     var lerp = function (a, b, t) { return a + (b - a) * t; };
 
