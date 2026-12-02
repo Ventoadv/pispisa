@@ -431,3 +431,20 @@
   else { window.addEventListener('scroll', sync, { passive: true }); window.addEventListener('resize', sync); }
   sync();
 })();
+
+/* ---------- Hero: foto in dissolvenza ---------- */
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.pp-hero__slide'));
+  if (slides.length < 2) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var i = 0, HOLD = 5000, FADE = 1400;
+  setInterval(function () {
+    if (document.hidden) return;
+    var cur = slides[i];
+    i = (i + 1) % slides.length;
+    var next = slides[i];
+    cur.classList.remove('is-active'); cur.classList.add('is-leaving');
+    next.classList.add('is-active');
+    setTimeout(function () { cur.classList.remove('is-leaving'); }, FADE);
+  }, HOLD + FADE);
+})();

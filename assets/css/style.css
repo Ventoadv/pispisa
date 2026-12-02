@@ -545,3 +545,7 @@ html { overflow-x: clip; }
   background-size: var(--pp-bg-w, cover) var(--pp-bg-h, ); background-position: var(--pp-bg-x, center) var(--pp-bg-y, );
   background-image: image-set(url("../img/hero-specchio.webp?v=3") type("image/webp"), url("../img/hero-specchio.jpg?v=3") type("image/jpeg"));
   filter: grayscale(1); opacity: .1; }
+/* Hero: foto in dissolvenza dentro la maschera (stessa inquadratura, lo specchio resta nella O) */
+.pp-hero__img .pp-hero__slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; }
+.pp-hero__img .pp-hero__slide.is-active { opacity: 1; z-index: 1; }
+.pp-hero__img .pp-hero__slide.is-leaving { opacity: 1; z-index: 0; }
