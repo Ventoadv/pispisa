@@ -159,6 +159,10 @@
 
   /* ---------- HERO: intro ---------- */
   var heroWords = splitWords(document.querySelector('.pp-hero__title'));
+  /* Inquadratura della foto hero: lo specchio grande quanto la O */
+  var HERO_FRAME = { xPercent: -1.3, yPercent: 4.5, scale: 2.45 };
+  gsap.set('.pp-hero__img img', { transform: 'none' });
+  gsap.set('.pp-hero__img img', Object.assign({}, HERO_FRAME));
   var intro = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: .15 });
   intro
     .from(header, { yPercent: -100, opacity: 0, duration: 1, clearProps: 'transform,opacity' })
@@ -166,7 +170,7 @@
     .from(heroWords, { yPercent: 110, duration: 1.2, stagger: .07, onComplete: function () { document.querySelector('.pp-hero__title').classList.add('is-revealed'); } }, '-=.6')
     .from('.pp-hero__subtitle, .pp-hero__ctas, .pp-hero__facts', { y: 30, opacity: 0, duration: 1, stagger: .1 }, '-=.9')
     .from('.pp-hero__img', { scale: .6, rotate: -12, opacity: 0, duration: 1.6, ease: 'expo.out' }, .3)
-    .fromTo('.pp-hero__img img', { scale: 2.2 }, { scale: 1.5, duration: 2, ease: 'expo.out' }, .3)
+    .from('.pp-hero__img img', { scale: 3.2, duration: 2, ease: 'expo.out' }, .3)
     .from('.pp-hero__ring', { scale: .7, opacity: 0, duration: 1.6 }, .5)
     .from('.pp-hero__badge', { x: -40, opacity: 0, duration: 1 }, '-=1.2');
 
@@ -184,7 +188,7 @@
   /* Tablet e mobile: la hero è più alta dello schermo (testo sotto la foto), quindi solo parallax */
   heroMM.add('(max-width: 1024px)', function () {
     gsap.to('.pp-hero__img', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: '.pp-hero', start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.fromTo('.pp-hero__img img', { scale: 1.5 }, { scale: 1.65, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.pp-hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.fromTo('.pp-hero__img img', { scale: HERO_FRAME.scale }, { scale: HERO_FRAME.scale * 1.08, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.pp-hero', start: 'top top', end: 'bottom top', scrub: true } });
   });
   heroMM.add('(min-width: 1025px)', function () {
     var hero = document.querySelector('.pp-hero');
@@ -237,7 +241,7 @@
       scrollTrigger: { trigger: hero, start: 'top top', end: '+=160%', pin: true, scrub: 1, anticipatePin: 1 }
     });
     tl.to(state, { p: 1, duration: 1, ease: 'power2.inOut', onUpdate: render }, 0)
-      .fromTo('.pp-hero__img img', { scale: 1.5 }, { scale: 1, duration: 1, ease: 'power2.inOut', immediateRender: false }, 0)
+      .fromTo('.pp-hero__img img', Object.assign({}, HERO_FRAME), { xPercent: 0, yPercent: 0, scale: 1, duration: 1, ease: 'power2.inOut', immediateRender: false }, 0)
       .to(fig, { '--pp-veil': 1, duration: 1 }, 0)
       .to('.pp-scroll-hint', { opacity: 0, duration: .2 }, 0)
       .to({}, { duration: .2 });

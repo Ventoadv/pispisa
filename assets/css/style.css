@@ -213,9 +213,10 @@ figure { margin: 0; }
 .pp-hero__media { position: relative; z-index: 0; }
 .pp-hero__img { position: relative; z-index: 0; will-change: left, top, width, height; }
 .pp-hero__img picture { display: block; width: 100%; height: 100%; }
-/* Foto orizzontale: la ragazza nello specchio sta a destra (≈78% · 45%), quindi la si porta dentro la O
-   allineando l'immagine a destra e ingrandendola (scala 1.5) attorno al suo viso */
-.pp-hero__img img { object-position: 100% 50%; transform-origin: 64% 45%; transform: scale(1.5); }
+/* Foto orizzontale: lo specchio sta a destra. Immagine allineata a destra, ingrandita attorno al centro
+   dello specchio (63.5% · 45.7% del riquadro) e spostata sul centro della O, così il bordo dello specchio
+   coincide con la maschera. Senza JS vale questo transform; con GSAP gli stessi valori via xPercent/yPercent/scale. */
+.pp-hero__img img { object-position: 100% 50%; transform-origin: 63.5% 45.7%; transform: translate(-1.3%, 4.5%) scale(2.45); }
 /* Velo chiaro che compare mentre la foto si allarga, per tenere leggibili i testi in primo piano */
 .pp-hero__img::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: var(--pp-veil, 0);
   background: linear-gradient(90deg, rgba(255,255,255,.92) 0%, rgba(255,255,255,.75) 38%, rgba(255,255,255,0) 68%); }
