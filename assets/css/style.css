@@ -537,3 +537,9 @@ html { overflow-x: clip; }
   .pp-cats__icon svg { width: 56px; height: 56px; }
 }
 .pp-hero__title .pp-accent { white-space: nowrap; }
+/* Sfondo hero: la stessa foto della maschera, in scala di grigio al 10% (Elementor: Sfondo immagine + Overlay, oppure CSS personalizzato) */
+.pp-hero { position: relative; isolation: isolate; }
+.pp-hero::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: url("../img/hero-specchio.jpg?v=3") center / cover no-repeat;
+  background-image: image-set(url("../img/hero-specchio.webp?v=3") type("image/webp"), url("../img/hero-specchio.jpg?v=3") type("image/jpeg"));
+  filter: grayscale(1); opacity: .1; }
