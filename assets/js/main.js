@@ -238,7 +238,7 @@
     });
     tl.to(state, { p: 1, duration: 1, ease: 'power2.inOut', onUpdate: render }, 0)
       .to(fig, { '--pp-veil': 1, duration: 1 }, 0)
-      .to('.pp-hero__ring, .pp-hero__badge, .pp-scroll-hint', { opacity: 0, duration: .2 }, 0)
+      .to('.pp-scroll-hint', { opacity: 0, duration: .2 }, 0)
       .to({}, { duration: .2 });
 
     ScrollTrigger.addEventListener('refreshInit', reset);

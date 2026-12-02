@@ -43,7 +43,7 @@ Caricare in *Elementor > Codice personalizzato* (fine `<body>`): GSAP 3.12, Scro
 - Smooth scroll Lenis sincronizzato con ScrollTrigger.
 - Header: sfondo sfocato dopo 40px, nascosto scorrendo in giù e riproposto scorrendo in su.
 - Menu: apertura a cerchio (clip-path) con link in stagger. Esc chiude.
-- Hero: titolo diviso in parole con reveal, immagine con maschera che si apre con scala e rotazione, contatori. Su desktop (≥1025px) navigazione immersiva: la sezione si blocca (pin) e scorrendo la foto nella maschera del logo si allarga fino a tutto schermo, restando dietro ai testi (z-index 0, testi in primo piano con un velo chiaro a sinistra per la leggibilità), mentre anello e badge svaniscono. In Elementor serve GSAP + ScrollTrigger via Codice personalizzato (logica in main.js, blocco "HERO: navigazione immersiva"). Su tablet e mobile resta il parallax in uscita.
+- Hero: titolo diviso in parole con reveal, immagine con maschera che si apre con scala e rotazione, contatori. Su desktop (≥1025px) navigazione immersiva: la sezione si blocca (pin) e scorrendo la foto nella maschera del logo si allarga fino a tutto schermo, restando dietro ai testi (z-index 0, testi in primo piano con un velo chiaro a sinistra per la leggibilità); anello "l’O" e badge 1966 restano visibili sopra la foto. In Elementor serve GSAP + ScrollTrigger via Codice personalizzato (logica in main.js, blocco "HERO: navigazione immersiva"). Su tablet e mobile resta il parallax in uscita.
 - Servizi: pin e scroll orizzontale su desktop con mouse, barra di avanzamento; su touch/tablet carosello swipe con scroll-snap.
 - Interruzioni: parallax dello sfondo e reveal del testo.
 - Chi siamo: linea della timeline disegnata allo scroll, timbro circolare rotante.
