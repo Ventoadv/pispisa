@@ -403,3 +403,31 @@
   window.addEventListener('resize', update);
   update();
 })();
+
+/* ---------- Hero: sfondo grigio allineato alla foto nella maschera ---------- */
+(function () {
+  var hero = document.querySelector('.pp-hero');
+  var img = document.querySelector('.pp-hero__img img');
+  if (!hero || !img) return;
+  var NW = 2500, NH = 1574, last = '';
+  function sync() {
+    var h = hero.getBoundingClientRect();
+    if (h.bottom < 0 || h.top > window.innerHeight) return;
+    var r = img.getBoundingClientRect();
+    if (!r.width) return;
+    var s = Math.max(r.width / NW, r.height / NH);
+    var w = NW * s, ht = NH * s;
+    var x = r.left + (r.width - w) - h.left;          /* object-position: 100% */
+    var y = r.top + (r.height - ht) / 2 - h.top;      /* object-position: 50% */
+    var key = [w, ht, x, y].map(function (v) { return v.toFixed(1); }).join();
+    if (key === last) return;
+    last = key;
+    hero.style.setProperty('--pp-bg-w', w.toFixed(1) + 'px');
+    hero.style.setProperty('--pp-bg-h', ht.toFixed(1) + 'px');
+    hero.style.setProperty('--pp-bg-x', x.toFixed(1) + 'px');
+    hero.style.setProperty('--pp-bg-y', y.toFixed(1) + 'px');
+  }
+  if (window.gsap) gsap.ticker.add(sync);
+  else { window.addEventListener('scroll', sync, { passive: true }); window.addEventListener('resize', sync); }
+  sync();
+})();
