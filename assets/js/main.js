@@ -166,12 +166,13 @@
   var intro = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: .15 });
   intro
     .from(header, { yPercent: -100, opacity: 0, duration: 1, clearProps: 'transform,opacity' })
+    .from('.pp-hero__eyebrow', { y: 20, opacity: 0, duration: .8 }, '-=.6')
     .from(heroWords, { yPercent: 110, duration: 1.2, stagger: .07, onComplete: function () { document.querySelector('.pp-hero__title').classList.add('is-revealed'); } }, '-=.6')
     .from('.pp-hero__ctas', { y: 30, opacity: 0, duration: 1, stagger: .1 }, '-=.9')
     .from('.pp-hero__img', { scale: .6, rotate: -12, opacity: 0, duration: 1.6, ease: 'expo.out' }, .3)
     .from('.pp-hero__img img', { scale: 3.2, duration: 2, ease: 'expo.out' }, .3)
     .from('.pp-hero__ring', { scale: .7, opacity: 0, duration: 1.6 }, .5)
-    .from('.pp-hero__badge', { x: -40, opacity: 0, duration: 1 }, '-=1.2');
+    ;
 
   /* Contatori */
   document.querySelectorAll('[data-count]').forEach(function (el) {
