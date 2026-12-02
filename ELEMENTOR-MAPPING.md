@@ -33,7 +33,7 @@ Breakpoint: tablet 1024, mobile 767 (uguali ai default Elementor).
 | 2 | Servizi `pp-services` | Container con classe `pp-services`; dentro `pp-services__viewport` > `pp-services__track` > card `pp-card` | **Loop Carousel** / Carousel per le card (su mobile swipe). Lo scroll orizzontale "pinnato" su desktop è gestito da `main.js` (ScrollTrigger) |
 | B1–B3 | Interruzioni `pp-break` | Container full width, altezza min 78vh, *Sfondo: immagine*, *Overlay sfondo: colore/gradiente + opacità*, *Effetti di movimento > Scorrimento verticale* (parallax nativo) | Heading display |
 | 3 | Chi siamo `pp-about` | Container 2 colonne | Immagine con maschera, Text Path o SVG (timbro rotante), Heading, Text Editor, 4 container timeline (o Icon List), Pulsante |
-| 4 | Punti vendita `pp-stores` | Container griglia 3 colonne (tablet 2, mobile 1) | per card: Immagine con maschera, Heading, Price List o Icon List (orari), Pulsante tel., link Maps |
+| 4 | Punti vendita `pp-stores` | Container griglia 2 colonne (mobile 1) | per card: Immagine con maschera, Heading, Price List o Icon List (orari), Pulsante tel., link Maps |
 | 5 | FAQ `pp-faq` | Container 2 colonne, colonna sinistra *Sticky* | **Accordion** nativo (attivare *FAQ Schema*) |
 | 6 | Contatti `pp-contact` | Container box rosso arrotondato | Heading, Testo, Form (Elementor Pro) o Fluent Forms già in uso |
 | F | Footer `pp-footer` | Theme Builder > Footer | Site Logo, 4× Nav Menu / Icon List, Social Icons, Nav Menu orizzontale legale (Privacy, Cookie, Preferenze cookie collegato a CookieYes, Note legali, Accessibilità) |

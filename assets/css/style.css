@@ -326,7 +326,7 @@ figure { margin: 0; }
 .pp-section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; align-items: end; margin-bottom: 64px; }
 .pp-section-head .pp-eyebrow { grid-column: 1 / -1; justify-self: start; }
 .pp-section-head__lead { font-size: 17px; max-width: 42ch; margin: 0; }
-.pp-stores__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.pp-stores__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
 .pp-store { background: var(--pp-soft); border-radius: var(--pp-radius); padding: 28px; display: flex; flex-direction: column; transition: background .5s var(--pp-ease), transform .6s var(--pp-ease); }
 .pp-store:hover { background: #fff; transform: translateY(-6px); box-shadow: 0 30px 60px -30px rgba(0,0,0,.4); }
 .pp-store__img { width: 78%; margin: 0 auto 26px; }
@@ -549,3 +549,9 @@ html { overflow-x: clip; }
 .pp-hero__img .pp-hero__slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; }
 .pp-hero__img .pp-hero__slide.is-active { opacity: 1; z-index: 1; }
 .pp-hero__img .pp-hero__slide.is-leaving { opacity: 1; z-index: 0; }
+/* Punti vendita: 2 sedi, su desktop card orizzontali (foto a sinistra, dati a destra) */
+@media (min-width: 1025px) {
+  .pp-store { flex-direction: row; align-items: center; gap: 32px; }
+  .pp-store__img { flex: none; width: 42%; margin: 0; }
+  .pp-store__body { flex: 1; min-width: 0; }
+}
