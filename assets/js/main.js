@@ -244,6 +244,7 @@
       .fromTo('.pp-hero__img img', Object.assign({}, HERO_FRAME), { xPercent: 0, yPercent: 0, scale: 1, duration: 1, ease: 'power2.inOut', immediateRender: false }, 0)
       .to(fig, { '--pp-veil': 1, duration: 1 }, 0)
       .to('.pp-scroll-hint', { opacity: 0, duration: .2 }, 0)
+      .to('.pp-hero__ring', { yPercent: -35, duration: .35, ease: 'power2.inOut' }, .7)
       .to({}, { duration: .2 });
 
     ScrollTrigger.addEventListener('refreshInit', reset);
