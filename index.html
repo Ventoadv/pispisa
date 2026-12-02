@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;1,600&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=26">
+  <link rel="stylesheet" href="assets/css/style.css?v=27">
 </head>
 <body>
 
@@ -109,7 +109,10 @@
       <div class="pp-hero__media" data-el="container (immagine con maschera)">
         <svg class="pp-hero__ring" aria-hidden="true"><use href="#pp-logo-icon"/></svg>
         <figure class="pp-mask pp-hero__img" data-el="image · Maschera: forma personalizzata (logo-mask.svg)">
-          <img src="assets/img/getty/hero-2209045268.jpg" alt="Cliente sorridente con la montatura di prova mentre l'optometrista regola le lenti" width="1200" height="1200">
+          <picture>
+            <source srcset="assets/img/hero-specchio.webp" type="image/webp">
+            <img src="assets/img/hero-specchio.jpg" alt="Ragazza con occhiali da vista neri riflessa in uno specchio da banco, nel negozio con le cassettiere rosse" width="2000" height="1259" fetchpriority="high">
+          </picture>
         </figure>
         <div class="pp-hero__badge" data-el="icon-box">
           <span class="pp-hero__badge-num">1966</span>
@@ -501,6 +504,6 @@
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
-<script src="assets/js/main.js?v=28"></script>
+<script src="assets/js/main.js?v=29"></script>
 </body>
 </html>
