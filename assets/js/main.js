@@ -160,7 +160,7 @@
   /* ---------- HERO: intro ---------- */
   var heroWords = splitWords(document.querySelector('.pp-hero__title'));
   /* Inquadratura della foto hero: lo specchio grande quanto la O */
-  var HERO_FRAME = { xPercent: -1.3, yPercent: 4.5, scale: 2.45 };
+  var HERO_FRAME = { xPercent: 10, yPercent: 4.5, scale: 2.45 };
   gsap.set('.pp-hero__img img', { transform: 'none' });
   gsap.set('.pp-hero__img img', Object.assign({}, HERO_FRAME));
   var intro = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: .15 });
@@ -198,9 +198,9 @@
     // Centro e raggio della "O" nel viewBox di logo-mask.svg (83 -22 160 160), in frazioni del lato
     var OX = (182.545 - 83) / 160, OY = (58.425 + 22) / 160, OR = 58.4 / 160;
     // Specchio nella foto (hero-specchio, 2500×1574): centro e raggio in frazioni di larghezza/altezza
-    var IMG_A = 2500 / 1574, MU = 0.771, MV = 0.4575, MR = 0.1525;
+    var IMG_A = 2500 / 1574, MU = 0.699, MV = 0.4575, MR = 0.1525;
     // transform-origin dell'immagine (vedi CSS .pp-hero__img img)
-    var TO_X = 0.635, TO_Y = 0.457;
+    var TO_X = 0.522, TO_Y = 0.457;
     var img = fig.querySelector('img');
     var g = null, state = { p: 0 };
     var lerp = function (a, b, t) { return a + (b - a) * t; };
