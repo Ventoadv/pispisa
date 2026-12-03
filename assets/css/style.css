@@ -653,8 +653,9 @@ html.pp-lightbox-open { overflow: hidden; }
 .pp-hero__img .pp-hero__slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; }
 .pp-hero__img .pp-hero__slide.is-active { opacity: 1; z-index: 1; }
 .pp-hero__img .pp-hero__slide.is-leaving { opacity: 1; z-index: 0; }
-/* Pallini dello slider: centrati sotto la O del logo, il pallino attivo si allunga e mostra l'avanzamento */
-.pp-hero__dots { position: absolute; left: 62.2%; top: calc(86.8% + 22px); transform: translateX(-50%); z-index: 3; display: flex; gap: 8px; }
+/* Pallini dello slider: al centro della hero, sopra l'indicatore di scroll; il pallino attivo si allunga e mostra l'avanzamento */
+.pp-hero__dots { position: absolute; left: 50%; bottom: 92px; transform: translateX(-50%); z-index: 3; display: flex; gap: 8px; }
+@media (max-width: 1024px) { .pp-hero__dots { bottom: 28px; } }
 .pp-hero__dot { position: relative; width: 10px; height: 10px; padding: 0; border: 0; border-radius: 999px; background: rgba(17,17,17,.2); cursor: pointer; overflow: hidden; transition: width .5s var(--pp-ease), background-color .3s; }
 .pp-hero__dot::before { content: ""; position: absolute; inset: -8px; }
 .pp-hero__dot:hover { background: rgba(17,17,17,.35); }
