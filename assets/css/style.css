@@ -526,6 +526,17 @@ html { overflow-x: clip; }
 /* ---------- 1b. Categorie (carosello sotto la hero) ---------- */
 /* Fascia grigio chiaro sfumata dietro al carosello: parte dal bianco, si scurisce sotto le card e torna bianca */
 .pp-cats { background: linear-gradient(180deg, #fff 0%, var(--pp-light) 38%, #EDEDED 72%, #fff 100%); padding: 56px 0 32px; position: relative; z-index: 1; }
+/* Gallery occhiali: still life su fondo neutro, 3 colonne in formato orizzontale */
+.pp-gallery { background: #fff; padding: 24px 0 32px; }
+.pp-gallery__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.pp-gallery__item { margin: 0; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--pp-radius); background: var(--pp-light); }
+.pp-gallery__item picture, .pp-gallery__item img { display: block; width: 100%; height: 100%; }
+.pp-gallery__item img { object-fit: cover; transition: transform .9s var(--pp-ease); }
+@media (hover: hover) { .pp-gallery__item:hover img { transform: scale(1.05); } }
+@media (max-width: 767px) {
+  .pp-gallery { padding: 16px 0 24px; }
+  .pp-gallery__grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+}
 .pp-cats__head { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
 .pp-cats__head .pp-eyebrow { margin: 0; }
 .pp-cats__nav { display: flex; gap: 10px; }
