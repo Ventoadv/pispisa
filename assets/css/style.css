@@ -100,6 +100,11 @@ figure { margin: 0; }
 .pp-btn--light:hover { color: #fff; }
 .pp-btn--outline-light { --bg: transparent; --fg: #fff; --bd: rgba(255,255,255,.7); --hover: #fff; }
 .pp-btn--outline-light:hover { color: var(--pp-ink); }
+/* CTA WhatsApp: verde ufficiale WhatsApp (#25D366), al passaggio il verde scuro del marchio (#128C7E) */
+.pp-btn--whatsapp { --bg: #25D366; --fg: #fff; --bd: #25D366; --hover: #128C7E; }
+.pp-btn--whatsapp:hover { color: #fff; }
+.pp-btn .pp-btn__wa-ic { width: 20px; height: 20px; fill: currentColor; stroke: none; }
+.pp-btn:hover .pp-btn__wa-ic { transform: none; }
 .pp-link { font-family: var(--pp-font-head); font-weight: 600; font-size: 14px; color: var(--pp-ink); border-bottom: 2px solid var(--pp-red); padding-bottom: 2px; }
 
 /* ---------- Logo mask (Elementor: Immagine > Maschera > Personalizzata) ---------- */
@@ -209,7 +214,7 @@ figure { margin: 0; }
 .pp-menu__stores strong { display: block; font-family: var(--pp-font-head); color: #fff; }
 .pp-menu__stores a { color: #fff; font-weight: 600; }
 .pp-menu__aside .pp-btn { margin-bottom: 4px; }
-.pp-menu__wa { display: inline-block; margin-top: 18px; font-family: var(--pp-font-head); font-weight: 600; border-bottom: 2px solid var(--pp-red); }
+.pp-menu__wa { margin-top: 18px; }
 
 /* ==========================================================
    HERO
