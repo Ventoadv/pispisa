@@ -11,9 +11,9 @@
   var root = document.documentElement;
   var header = document.querySelector('.pp-header');
 
-  /* Anteprima gallery alternativa (ritratti con occhiali): aggiungere ?galleria=modelli all'indirizzo */
-  if (/[?&]galleria=modelli\b/.test(location.search)) {
-    var gStill = document.querySelector('.pp-gallery--still'), gMod = document.querySelector('.pp-gallery--modelli');
+  /* Anteprima gallery alternativa (occhiali da sole a mosaico): aggiungere ?galleria=sole all'indirizzo */
+  if (/[?&]galleria=sole\b/.test(location.search)) {
+    var gStill = document.querySelector('.pp-gallery--still'), gMod = document.querySelector('.pp-gallery--sole');
     if (gStill && gMod) { gStill.hidden = true; gMod.hidden = false; }
   }
 
