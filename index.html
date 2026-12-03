@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;1,600&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=50">
+  <link rel="stylesheet" href="assets/css/style.css?v=51">
 </head>
 <body>
 
@@ -229,26 +229,71 @@
     </div>
   </section>
 
-  <!-- Gallery prodotti: occhiali da sole Ray-Ban a mosaico (versione predefinita) -->
-  <section class="el-section pp-gallery pp-gallery--sole" aria-label="Occhiali da sole Ray-Ban" data-el="container · gallery a mosaico">
-    <div class="pp-container">
-      <div class="pp-gallery__grid pp-gallery__grid--bento" data-el="gallery">
-        <figure class="pp-gallery__item pp-gallery__item--big" data-el="image (gallery)">
-          <picture><source srcset="assets/img/gallery-sole/rayban-aviator.webp" type="image/webp"><img src="assets/img/gallery-sole/rayban-aviator.jpg" alt="Ray-Ban Aviator Classic in oro con lenti verdi G-15" width="1440" height="960" loading="lazy" decoding="async"></picture>
-        </figure>
-        <figure class="pp-gallery__item" data-el="image (gallery)">
-          <picture><source srcset="assets/img/gallery-sole/rayban-wayfarer.webp" type="image/webp"><img src="assets/img/gallery-sole/rayban-wayfarer.jpg" alt="Ray-Ban Original Wayfarer nero con lenti verdi G-15" width="900" height="600" loading="lazy" decoding="async"></picture>
-        </figure>
-        <figure class="pp-gallery__item" data-el="image (gallery)">
-          <picture><source srcset="assets/img/gallery-sole/rayban-clubmaster.webp" type="image/webp"><img src="assets/img/gallery-sole/rayban-clubmaster.jpg" alt="Ray-Ban Clubmaster tartarugato e oro con lenti verdi G-15" width="900" height="600" loading="lazy" decoding="async"></picture>
-        </figure>
-        <figure class="pp-gallery__item" data-el="image (gallery)">
-          <picture><source srcset="assets/img/gallery-sole/rayban-erika.webp" type="image/webp"><img src="assets/img/gallery-sole/rayban-erika.jpg" alt="Ray-Ban Erika nero con lenti polarizzate verdi" width="900" height="600" loading="lazy" decoding="async"></picture>
-        </figure>
-        <figure class="pp-gallery__item" data-el="image (gallery)">
-          <picture><source srcset="assets/img/gallery-sole/rayban-justin.webp" type="image/webp"><img src="assets/img/gallery-sole/rayban-justin.jpg" alt="Ray-Ban Justin havana con lenti polarizzate grigio scuro" width="900" height="600" loading="lazy" decoding="async"></picture>
-        </figure>
-      </div>
+  <!-- Gallery prodotti: fascia a tutta larghezza con scorrimento lento continuo e lightbox al click -->
+  <section class="el-section pp-gallery pp-gallery--sole" aria-label="Occhiali da sole Ray-Ban" data-el="container full width · image carousel (autoplay continuo, lightbox)">
+    <div class="pp-gallery__marquee">
+      <ul class="pp-gallery__track" data-el="carousel">
+        <li class="pp-gallery__slide">
+          <a class="pp-gallery__item" href="assets/img/gallery-sole/rayban-aviator.webp" data-lightbox="rayban" data-caption="Ray-Ban Aviator Classic" data-el="image (lightbox)">
+            <picture><source srcset="assets/img/gallery-sole/rayban-aviator-sm.webp" type="image/webp"><img src="assets/img/gallery-sole/rayban-aviator-sm.jpg" alt="Ray-Ban Aviator Classic, oro con lenti verdi G-15" width="720" height="480" loading="lazy" decoding="async"></picture>
+          </a>
+        </li>
+        <li class="pp-gallery__slide">
+          <a class="pp-gallery__item" href="assets/img/gallery-sole/rayban-wayfarer.webp" data-lightbox="rayban" data-caption="Ray-Ban Original Wayfarer" data-el="image (lightbox)">
+            <picture><source srcset="assets/img/gallery-sole/rayban-wayfarer-sm.webp" type="image/webp"><img src="assets/img/gallery-sole/rayban-wayfarer-sm.jpg" alt="Ray-Ban Original Wayfarer, nero con lenti verdi G-15" width="720" height="480" loading="lazy" decoding="async"></picture>
+          </a>
+        </li>
+        <li class="pp-gallery__slide">
+          <a class="pp-gallery__item" href="assets/img/gallery-sole/rayban-clubmaster.webp" data-lightbox="rayban" data-caption="Ray-Ban Clubmaster Classic" data-el="image (lightbox)">
+            <picture><source srcset="assets/img/gallery-sole/rayban-clubmaster-sm.webp" type="image/webp"><img src="assets/img/gallery-sole/rayban-clubmaster-sm.jpg" alt="Ray-Ban Clubmaster Classic, tartarugato e oro con lenti verdi G-15" width="720" height="480" loading="lazy" decoding="async"></picture>
+          </a>
+        </li>
+        <li class="pp-gallery__slide">
+          <a class="pp-gallery__item" href="assets/img/gallery-sole/rayban-erika.webp" data-lightbox="rayban" data-caption="Ray-Ban Erika Classic" data-el="image (lightbox)">
+            <picture><source srcset="assets/img/gallery-sole/rayban-erika-sm.webp" type="image/webp"><img src="assets/img/gallery-sole/rayban-erika-sm.jpg" alt="Ray-Ban Erika Classic, nero con lenti polarizzate verdi" width="720" height="480" loading="lazy" decoding="async"></picture>
+          </a>
+        </li>
+        <li class="pp-gallery__slide">
+          <a class="pp-gallery__item" href="assets/img/gallery-sole/rayban-justin.webp" data-lightbox="rayban" data-caption="Ray-Ban Justin Classic" data-el="image (lightbox)">
+            <picture><source srcset="assets/img/gallery-sole/rayban-justin-sm.webp" type="image/webp"><img src="assets/img/gallery-sole/rayban-justin-sm.jpg" alt="Ray-Ban Justin Classic, havana con lenti polarizzate grigio scuro" width="720" height="480" loading="lazy" decoding="async"></picture>
+          </a>
+        </li>
+        <li class="pp-gallery__slide">
+          <a class="pp-gallery__item" href="assets/img/gallery-sole/rayban-wayfarer-ease.webp" data-lightbox="rayban" data-caption="Ray-Ban Wayfarer Ease" data-el="image (lightbox)">
+            <picture><source srcset="assets/img/gallery-sole/rayban-wayfarer-ease-sm.webp" type="image/webp"><img src="assets/img/gallery-sole/rayban-wayfarer-ease-sm.jpg" alt="Ray-Ban Wayfarer Ease, nero opaco con lenti grigio scuro" width="720" height="480" loading="lazy" decoding="async"></picture>
+          </a>
+        </li>
+        <li class="pp-gallery__slide">
+          <a class="pp-gallery__item" href="assets/img/gallery-sole/rayban-khal.webp" data-lightbox="rayban" data-caption="Ray-Ban Khal Bio-Based" data-el="image (lightbox)">
+            <picture><source srcset="assets/img/gallery-sole/rayban-khal-sm.webp" type="image/webp"><img src="assets/img/gallery-sole/rayban-khal-sm.jpg" alt="Ray-Ban Khal Bio-Based, havana con lenti verdi" width="720" height="480" loading="lazy" decoding="async"></picture>
+          </a>
+        </li>
+        <li class="pp-gallery__slide">
+          <a class="pp-gallery__item" href="assets/img/gallery-sole/rayban-kai.webp" data-lightbox="rayban" data-caption="Ray-Ban Kai Bio-Based" data-el="image (lightbox)">
+            <picture><source srcset="assets/img/gallery-sole/rayban-kai-sm.webp" type="image/webp"><img src="assets/img/gallery-sole/rayban-kai-sm.jpg" alt="Ray-Ban Kai Bio-Based, argento con lenti a specchio oro" width="720" height="480" loading="lazy" decoding="async"></picture>
+          </a>
+        </li>
+        <li class="pp-gallery__slide">
+          <a class="pp-gallery__item" href="assets/img/gallery-sole/rayban-zena.webp" data-lightbox="rayban" data-caption="Ray-Ban Zena Bio-Based" data-el="image (lightbox)">
+            <picture><source srcset="assets/img/gallery-sole/rayban-zena-sm.webp" type="image/webp"><img src="assets/img/gallery-sole/rayban-zena-sm.jpg" alt="Ray-Ban Zena Bio-Based, nero con lenti grigio scuro" width="720" height="480" loading="lazy" decoding="async"></picture>
+          </a>
+        </li>
+        <li class="pp-gallery__slide">
+          <a class="pp-gallery__item" href="assets/img/gallery-sole/rayban-bill-max.webp" data-lightbox="rayban" data-caption="Ray-Ban Bill Max" data-el="image (lightbox)">
+            <picture><source srcset="assets/img/gallery-sole/rayban-bill-max-sm.webp" type="image/webp"><img src="assets/img/gallery-sole/rayban-bill-max-sm.jpg" alt="Ray-Ban Bill Max, argento con lenti polarizzate marroni sfumate" width="720" height="480" loading="lazy" decoding="async"></picture>
+          </a>
+        </li>
+        <li class="pp-gallery__slide">
+          <a class="pp-gallery__item" href="assets/img/gallery-sole/rayban-cats-5000.webp" data-lightbox="rayban" data-caption="Ray-Ban Cats 5000 Classic" data-el="image (lightbox)">
+            <picture><source srcset="assets/img/gallery-sole/rayban-cats-5000-sm.webp" type="image/webp"><img src="assets/img/gallery-sole/rayban-cats-5000-sm.jpg" alt="Ray-Ban Cats 5000 Classic, havana chiaro con lenti marroni sfumate" width="720" height="480" loading="lazy" decoding="async"></picture>
+          </a>
+        </li>
+        <li class="pp-gallery__slide">
+          <a class="pp-gallery__item" href="assets/img/gallery-sole/rayban-zuri.webp" data-lightbox="rayban" data-caption="Ray-Ban Zuri Bio-Based" data-el="image (lightbox)">
+            <picture><source srcset="assets/img/gallery-sole/rayban-zuri-sm.webp" type="image/webp"><img src="assets/img/gallery-sole/rayban-zuri-sm.jpg" alt="Ray-Ban Zuri Bio-Based, havana con lenti grigio scuro" width="720" height="480" loading="lazy" decoding="async"></picture>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -606,6 +651,13 @@
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
-<script src="assets/js/main.js?v=51"></script>
+  <!-- Lightbox della gallery prodotti (Elementor: lightbox nativo del widget Image Carousel) -->
+  <div class="pp-lightbox" role="dialog" aria-modal="true" aria-label="Immagine ingrandita" hidden>
+    <button class="pp-lightbox__close" type="button" aria-label="Chiudi"></button>
+    <button class="pp-lightbox__nav pp-lightbox__nav--prev" type="button" aria-label="Immagine precedente"></button>
+    <figure class="pp-lightbox__figure"><img class="pp-lightbox__img" src="" alt=""><figcaption class="pp-lightbox__caption"></figcaption></figure>
+    <button class="pp-lightbox__nav pp-lightbox__nav--next" type="button" aria-label="Immagine successiva"></button>
+  </div>
+<script src="assets/js/main.js?v=52"></script>
 </body>
 </html>
