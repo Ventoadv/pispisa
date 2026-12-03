@@ -398,7 +398,15 @@
       trigger: cats, start: 'top 85%', end: 'bottom 15%', scrub: true,
       onUpdate: function (self) { vp.scrollLeft = self.progress * (vp.scrollWidth - vp.clientWidth); }
     });
-    return function () { st.kill(); cats.classList.remove('is-scroll-linked'); vp.scrollLeft = 0; };
+    /* Frecce laterali: avanzano di una card spostando la pagina della quantità corrispondente, così restano in sincrono con lo scroll */
+    window.ppCatsStep = function (px) {
+      var max = vp.scrollWidth - vp.clientWidth;
+      if (!max) return;
+      var target = Math.min(Math.max(vp.scrollLeft + px, 0), max);
+      var y = st.start + (target / max) * (st.end - st.start);
+      if (window.ppLenis) window.ppLenis.scrollTo(y, { duration: 0.9 }); else window.scrollTo({ top: y, behavior: 'smooth' });
+    };
+    return function () { st.kill(); window.ppCatsStep = null; cats.classList.remove('is-scroll-linked'); vp.scrollLeft = 0; };
   });
 
   /* ---------- Footer ---------- */
@@ -425,7 +433,9 @@
   }
   btns.forEach(function (b) {
     b.addEventListener('click', function () {
-      vp.scrollBy({ left: step() * Number(b.dataset.dir), behavior: 'smooth' });
+      var px = step() * Number(b.dataset.dir);
+      if (window.ppCatsStep) window.ppCatsStep(px);
+      else vp.scrollBy({ left: px, behavior: 'smooth' });
     });
   });
   vp.addEventListener('scroll', update, { passive: true });
