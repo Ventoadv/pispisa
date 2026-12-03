@@ -394,17 +394,18 @@
     var vp = document.querySelector('.pp-cats__viewport');
     if (!cats || !vp) return;
     cats.classList.add('is-scroll-linked');
+    /* Posizione = avanzamento dello scroll + uno scostamento manuale aggiunto dalle frecce (la pagina non si muove) */
+    var state = { offset: 0 }, prog = 0;
+    var max = function () { return vp.scrollWidth - vp.clientWidth; };
+    var apply = function () { vp.scrollLeft = Math.min(Math.max(prog * max() + state.offset, 0), max()); };
     var st = ScrollTrigger.create({
       trigger: cats, start: 'top 85%', end: 'bottom 15%', scrub: true,
-      onUpdate: function (self) { vp.scrollLeft = self.progress * (vp.scrollWidth - vp.clientWidth); }
+      onUpdate: function (self) { prog = self.progress; apply(); }
     });
-    /* Frecce laterali: avanzano di una card spostando la pagina della quantità corrispondente, così restano in sincrono con lo scroll */
     window.ppCatsStep = function (px) {
-      var max = vp.scrollWidth - vp.clientWidth;
-      if (!max) return;
-      var target = Math.min(Math.max(vp.scrollLeft + px, 0), max);
-      var y = st.start + (target / max) * (st.end - st.start);
-      if (window.ppLenis) window.ppLenis.scrollTo(y, { duration: 0.9 }); else window.scrollTo({ top: y, behavior: 'smooth' });
+      var m = max(), base = prog * m;
+      var target = Math.min(Math.max(vp.scrollLeft + px, 0), m) - base;
+      gsap.to(state, { offset: target, duration: .7, ease: 'power3.out', overwrite: true, onUpdate: apply });
     };
     return function () { st.kill(); window.ppCatsStep = null; cats.classList.remove('is-scroll-linked'); vp.scrollLeft = 0; };
   });
