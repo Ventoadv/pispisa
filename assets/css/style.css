@@ -529,10 +529,11 @@ html { overflow-x: clip; }
 /* Gallery occhiali: still life su fondo neutro, 3 colonne in formato orizzontale */
 .pp-gallery { background: #fff; padding: 24px 0 32px; }
 /* Intro della gallery prodotti: stessa griglia dell'intestazione Servizi */
-.pp-gallery-intro { background: #fff; padding: 88px 0 40px; }
+.pp-gallery-intro { background: var(--pp-black); color: rgba(255,255,255,.72); padding: 96px 0 44px; }
+.pp-gallery-intro .pp-h2 { color: #fff; }
 .pp-gallery-intro__head { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; }
 .pp-gallery-intro__right p { max-width: 46ch; margin-bottom: 24px; }
-.pp-gallery-intro__line { height: 3px; max-width: 320px; background: var(--pp-line); border-radius: 3px; }
+.pp-gallery-intro__line { height: 3px; max-width: 320px; background: rgba(255,255,255,.16); border-radius: 3px; }
 .pp-gallery[hidden] { display: none; }
 .pp-gallery__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .pp-gallery__item { margin: 0; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--pp-radius); background: var(--pp-light); }
@@ -540,7 +541,7 @@ html { overflow-x: clip; }
 .pp-gallery__item img { object-fit: cover; transition: transform .9s var(--pp-ease); }
 @media (hover: hover) { .pp-gallery__item:hover img { transform: scale(1.05); } }
 /* Gallery prodotti a tutta larghezza: fascia che scorre lentamente in loop (JS), lightbox al click */
-.pp-gallery--sole { padding: 8px 0 40px; overflow: hidden; }
+.pp-gallery--sole { background: var(--pp-black); padding: 8px 0 96px; overflow: hidden; }
 .pp-gallery__marquee { overflow: hidden; }
 .pp-gallery__track { display: flex; gap: 16px; margin: 0; padding: 0; list-style: none; width: max-content; will-change: transform; }
 .pp-gallery__slide { flex: 0 0 auto; width: clamp(260px, 26vw, 440px); }
@@ -565,7 +566,8 @@ html { overflow-x: clip; }
 html.pp-lightbox-open { overflow: hidden; }
 @media (max-width: 767px) {
   .pp-gallery { padding: 16px 0 24px; }
-  .pp-gallery-intro { padding: 56px 0 24px; }
+  .pp-gallery-intro { padding: 64px 0 28px; }
+  .pp-gallery--sole { padding-bottom: 64px; }
   .pp-gallery-intro__head { gap: 20px; }
   .pp-gallery__grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .pp-gallery__track { gap: 10px; }
