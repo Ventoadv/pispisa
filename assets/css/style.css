@@ -383,6 +383,34 @@ figure { margin: 0; }
 .pp-store__actions { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
 /* ==========================================================
+   RECENSIONI GOOGLE
+   ========================================================== */
+.pp-reviews { padding: 0 0 140px; overflow: hidden; }
+.pp-reviews .pp-section-head { margin-bottom: 48px; }
+.pp-reviews__score { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 20px; }
+.pp-reviews__num { font-family: var(--pp-font-head); font-weight: 600; font-size: 64px; line-height: 1; color: var(--pp-ink); letter-spacing: -.03em; }
+.pp-reviews__score p { margin: 6px 0 0; font-size: 15px; }
+.pp-reviews__score .pp-btn { margin-left: auto; }
+.pp-stars { display: inline-flex; gap: 3px; }
+.pp-stars svg { width: 18px; height: 18px; fill: #FBBC04; }
+.pp-reviews__viewport { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--pp-gutter) * -1); padding: 4px var(--pp-gutter) 24px; scroll-padding-inline: var(--pp-gutter); }
+.pp-reviews__viewport::-webkit-scrollbar { display: none; }
+.pp-reviews__track { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+.pp-review { flex: 0 0 clamp(280px, 30vw, 400px); scroll-snap-align: start; background: var(--pp-soft); border-radius: var(--pp-radius); padding: 32px 30px 28px; display: flex; flex-direction: column; gap: 22px; transition: background .5s var(--pp-ease), transform .6s var(--pp-ease), box-shadow .6s var(--pp-ease); }
+.pp-review:hover { background: #fff; transform: translateY(-6px); box-shadow: 0 30px 60px -30px rgba(0,0,0,.35); }
+.pp-review__top { display: flex; align-items: center; justify-content: space-between; }
+.pp-reviews__g { width: 24px; height: 24px; }
+.pp-review__text { margin: 0; font-size: 16px; line-height: 1.65; color: var(--pp-ink); flex: 1; }
+.pp-review__author { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 14px; }
+.pp-review__author strong { display: block; color: var(--pp-ink); font-family: var(--pp-font-head); font-weight: 600; font-size: 15px; }
+.pp-review__avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--pp-red); color: #fff; display: grid; place-items: center; font-family: var(--pp-font-head); font-weight: 600; font-size: 17px; flex: none; }
+@media (max-width: 1024px) {
+  .pp-reviews { padding-bottom: 88px; }
+  .pp-reviews__score .pp-btn { margin-left: 0; }
+  .pp-review { flex-basis: 78vw; max-width: 340px; }
+}
+
+/* ==========================================================
    FAQ
    ========================================================== */
 .pp-faq { padding: 140px 0; background: var(--pp-light); }

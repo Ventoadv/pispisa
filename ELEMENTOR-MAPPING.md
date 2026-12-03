@@ -37,6 +37,7 @@ Breakpoint: tablet 1024, mobile 767 (uguali ai default Elementor).
 | B1–B3 | Interruzioni `pp-break` | Container full width, altezza min 78vh, *Sfondo: immagine*, *Overlay sfondo: colore/gradiente + opacità*, *Effetti di movimento > Scorrimento verticale* (parallax nativo) | Heading display |
 | 3 | Chi siamo `pp-about` | Container 2 colonne | Immagine con maschera, Text Path o SVG (timbro rotante), Heading, Text Editor, 4 container timeline (o Icon List), Pulsante |
 | 4 | Punti vendita `pp-stores` | Container griglia 2 colonne (mobile 1) | per card: Immagine con maschera, Heading, Price List o Icon List (orari), Pulsante tel., link Maps |
+| 4b | Recensioni Google `pp-reviews` | Container: intestazione con voto medio + carosello orizzontale | widget recensioni Google (es. Trustindex, aggiornato in automatico) oppure Testimonial Carousel con le recensioni copiate da Google Maps; pulsante "Leggi tutte su Google" |
 | 5 | FAQ `pp-faq` | Container 2 colonne, colonna sinistra *Sticky* | **Accordion** nativo (attivare *FAQ Schema*) |
 | 6 | Contatti `pp-contact` | Container box rosso arrotondato | Heading, Testo, Form (Elementor Pro) o Fluent Forms già in uso |
 | F | Footer `pp-footer` | Theme Builder > Footer | Site Logo, 4× Nav Menu / Icon List, Social Icons, Nav Menu orizzontale legale (Privacy, Cookie, Preferenze cookie collegato a CookieYes, Note legali, Accessibilità) |
