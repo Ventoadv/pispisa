@@ -270,7 +270,7 @@
     });
     tl.to(state, { p: 1, duration: 1, ease: 'power2.inOut', onUpdate: render }, 0)
       .to(fig, { '--pp-veil': 1, duration: 1 }, 0)
-      .to('.pp-scroll-hint', { opacity: 0, duration: .2 }, 0)
+      .to('.pp-scroll-hint, .pp-hero__dots', { opacity: 0, duration: .2 }, 0)
       .to('.pp-hero__ring', { yPercent: -35, duration: .35, ease: 'power2.inOut' }, .7)
       .to({}, { duration: .2 });
 
@@ -476,21 +476,40 @@
   sync();
 })();
 
-/* ---------- Hero: foto in dissolvenza ---------- */
+/* ---------- Hero: foto in dissolvenza con pallini di navigazione ---------- */
 (function () {
   var slides = Array.prototype.slice.call(document.querySelectorAll('.pp-hero__slide'));
-  if (slides.length < 2) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var i = 0, HOLD = 5000, FADE = 1400;
-  setInterval(function () {
-    if (document.hidden) return;
-    var cur = slides[i];
-    i = (i + 1) % slides.length;
-    var next = slides[i];
+  var dots = Array.prototype.slice.call(document.querySelectorAll('.pp-hero__dot'));
+  if (slides.length < 2) { dots.forEach(function (d) { d.hidden = true; }); return; }
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var i = 0, HOLD = 5000, FADE = 1400, timer = null;
+  var wrap = document.querySelector('.pp-hero__dots');
+  if (wrap) wrap.style.setProperty('--pp-dot-time', reduce ? '0s' : (HOLD + FADE) / 1000 + 's');
+  var setDots = function () {
+    dots.forEach(function (d, k) {
+      var on = k === i;
+      d.classList.remove('is-active');
+      if (on) { void d.offsetWidth; d.classList.add('is-active'); d.setAttribute('aria-current', 'true'); }
+      else d.removeAttribute('aria-current');
+    });
+  };
+  var go = function (n) {
+    n = (n + slides.length) % slides.length;
+    if (n === i) return;
+    var cur = slides[i], next = slides[n];
+    slides.forEach(function (s) { if (s !== cur) s.classList.remove('is-leaving'); });
     cur.classList.remove('is-active'); cur.classList.add('is-leaving');
     next.classList.add('is-active');
     setTimeout(function () { cur.classList.remove('is-leaving'); }, FADE);
-  }, HOLD + FADE);
+    i = n; setDots();
+  };
+  var start = function () {
+    clearInterval(timer);
+    if (reduce) return;
+    timer = setInterval(function () { if (!document.hidden) go(i + 1); }, HOLD + FADE);
+  };
+  dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); start(); }); });
+  setDots(); start();
 })();
 
 /* ---------- Gallery prodotti: fascia a scorrimento lento continuo + lightbox ----------
