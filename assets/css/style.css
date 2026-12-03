@@ -270,7 +270,7 @@ figure { margin: 0; }
 /* ==========================================================
    SERVIZI · carosello a scroll orizzontale
    ========================================================== */
-.pp-services { background: #fff; padding: 120px 0 100px; }
+.pp-services { background: #fff; padding: 72px 0 100px; }
 .pp-services__pin { display: flex; flex-direction: column; justify-content: center; gap: 56px; }
 .pp-services__head { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; }
 .pp-services__head-right p { max-width: 46ch; margin-bottom: 24px; }
@@ -511,7 +511,7 @@ html { overflow-x: clip; }
 /* Servizi con pin (desktop con mouse): tutto il blocco entra in altezza sotto la pillola */
 @media (min-width: 1025px) and (hover: hover) {
   .pp-services { padding: 0; }
-  .pp-services__pin { box-sizing: border-box; height: 100vh; height: 100svh; padding: calc(var(--pp-header-h) + 8px) 0 16px; gap: clamp(6px, 1.6vh, 24px); }
+  .pp-services__pin { box-sizing: border-box; height: 100vh; height: 100svh; justify-content: flex-start; padding: calc(var(--pp-header-h) + 8px) 0 16px; gap: clamp(6px, 1.6vh, 24px); }
   .pp-services .pp-h2 { font-size: clamp(28px, min(4.2vw, 6.2vh), 60px); }
   .pp-services__head-right p { margin-bottom: clamp(10px, 2vh, 24px); font-size: clamp(14px, 1.9vh, 16px); }
   .pp-services__viewport { padding: 12px 0 64px; margin-bottom: -36px; }
@@ -524,7 +524,8 @@ html { overflow-x: clip; }
 }
 
 /* ---------- 1b. Categorie (carosello sotto la hero) ---------- */
-.pp-cats { background: #fff; padding: 56px 0 72px; position: relative; z-index: 1; }
+/* Fascia grigio chiaro sfumata dietro al carosello: parte dal bianco, si scurisce sotto le card e torna bianca */
+.pp-cats { background: linear-gradient(180deg, #fff 0%, var(--pp-light) 38%, #EDEDED 72%, #fff 100%); padding: 56px 0 32px; position: relative; z-index: 1; }
 .pp-cats__head { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
 .pp-cats__head .pp-eyebrow { margin: 0; }
 .pp-cats__nav { display: flex; gap: 10px; }
@@ -533,7 +534,8 @@ html { overflow-x: clip; }
 .pp-cats__btn:hover:not(:disabled) { background: var(--pp-red); border-color: var(--pp-red); color: #fff; }
 .pp-cats__btn:disabled { opacity: .35; cursor: default; }
 .pp-cats__btn:focus-visible, .pp-cats__card:focus-visible { outline: 2px solid var(--pp-red); outline-offset: 3px; }
-.pp-cats__viewport { overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; margin: -12px calc(var(--pp-gutter) * -1); padding: 12px var(--pp-gutter) 24px; scroll-padding-inline: var(--pp-gutter); overscroll-behavior-x: contain; }
+/* Padding verticale ampio (compensato dai margini negativi) perché l'ombra al passaggio del mouse non venga tagliata */
+.pp-cats__viewport { overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; margin: -24px calc(var(--pp-gutter) * -1) -48px; padding: 24px var(--pp-gutter) 48px; scroll-padding-inline: var(--pp-gutter); overscroll-behavior-x: contain; }
 .pp-cats__viewport::-webkit-scrollbar { display: none; }
 .pp-cats__track { list-style: none; margin: 0; padding: 0; display: flex; gap: 16px; width: max-content; }
 .pp-cats__item { scroll-snap-align: start; flex: none; width: clamp(240px, 22vw, 290px); }
@@ -550,7 +552,7 @@ html { overflow-x: clip; }
   .pp-cats__card:hover .pp-cats__arrow { opacity: 1; transform: none; }
 }
 @media (max-width: 767px) {
-  .pp-cats { padding: 40px 0 48px; }
+  .pp-cats { padding: 40px 0 24px; }
   .pp-cats__nav { display: none; }
   .pp-cats__item { width: 66vw; max-width: 280px; }
   .pp-cats__icon svg { width: 56px; height: 56px; }
