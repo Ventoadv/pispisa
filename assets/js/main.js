@@ -377,7 +377,8 @@
   }
 
   /* ---------- PUNTI VENDITA ---------- */
-  gsap.from('.pp-store', { y: 90, opacity: 0, duration: 1.2, stagger: .14, ease: 'expo.out', scrollTrigger: { trigger: '.pp-stores__grid', start: 'top 82%' } });
+  /* transition disattivata durante l'ingresso: la transition CSS sul transform (hover) rallentava GSAP e lasciava le card sfalsate */
+  gsap.fromTo('.pp-store', { y: 90, opacity: 0, transition: 'none' }, { y: 0, opacity: 1, duration: 1.2, stagger: .14, ease: 'expo.out', clearProps: 'transform,opacity,transition', scrollTrigger: { trigger: '.pp-stores__grid', start: 'top 82%' } });
   gsap.from('.pp-store__img', { scale: .5, rotate: -15, duration: 1.4, stagger: .14, ease: 'expo.out', scrollTrigger: { trigger: '.pp-stores__grid', start: 'top 82%' } });
 
   /* ---------- FAQ ---------- */
