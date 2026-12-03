@@ -11,6 +11,13 @@
   var root = document.documentElement;
   var header = document.querySelector('.pp-header');
 
+  /* Anteprima del set icone alternativo (tratto sottile): aggiungere ?icone=alt all'indirizzo */
+  if (/[?&]icone=alt\b/.test(location.search)) {
+    document.querySelectorAll('use[href*="assets/icons/icons.svg#"]').forEach(function (u) {
+      u.setAttribute('href', u.getAttribute('href').replace('assets/icons/icons.svg#', 'assets/icons/alt/icons-alt.svg#'));
+    });
+  }
+
   var yearEl = document.querySelector('[data-year]');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
