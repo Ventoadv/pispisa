@@ -875,22 +875,22 @@ html.pp-lightbox-open { overflow: hidden; }
 }
 
 /* ==========================================================
-   MARCHI · fascia di loghi a scorrimento continuo (sotto la gallery, su nero)
+   MARCHI · fascia di loghi a scorrimento continuo (sotto la gallery, su bianco)
    ========================================================== */
-.pp-brands { background: var(--pp-black); padding: 0 0 110px; overflow: hidden; }
-.pp-brands__head { border-top: 1px solid rgba(255,255,255,.12); padding-top: 64px; margin-bottom: 40px; }
-.pp-brands__head .pp-eyebrow { color: rgba(255,255,255,.7); margin: 0; }
+.pp-brands { background: var(--pp-white); padding: 96px 0 24px; overflow: hidden; }
+.pp-brands__head { margin-bottom: 40px; }
+.pp-brands__head .pp-eyebrow { margin: 0; }
 .pp-brands__marquee { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .pp-brands__track { display: flex; width: max-content; animation: pp-brands 60s linear infinite; }
 .pp-brands__marquee:hover .pp-brands__track { animation-play-state: paused; }
 .pp-brands__list { display: flex; align-items: center; gap: clamp(56px, 6vw, 96px); padding-right: clamp(56px, 6vw, 96px); margin: 0; list-style: none; }
 .pp-brands__list li { flex: none; display: grid; place-items: center; height: 84px; }
-.pp-brands__list img { height: calc(var(--h, 40px) * 1.15); width: auto; filter: invert(1); opacity: .7; transition: opacity .4s, transform .5s var(--pp-ease); }
+.pp-brands__list img { height: calc(var(--h, 40px) * 1.15); width: auto; opacity: .75; transition: opacity .4s, transform .5s var(--pp-ease); }
 .pp-brands__list li:hover img { opacity: 1; transform: scale(1.06); }
 @keyframes pp-brands { to { transform: translateX(-50%); } }
 @media (max-width: 1024px) {
-  .pp-brands { padding-bottom: 72px; }
-  .pp-brands__head { padding-top: 48px; margin-bottom: 28px; }
+  .pp-brands { padding: 64px 0 16px; }
+  .pp-brands__head { margin-bottom: 28px; }
   .pp-brands__list img { height: calc(var(--h, 40px) * .8); }
   .pp-brands__track { animation-duration: 45s; }
 }
