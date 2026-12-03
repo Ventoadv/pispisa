@@ -438,7 +438,7 @@ figure { margin: 0; }
 /* ==========================================================
    CTA CONTATTI
    ========================================================== */
-.pp-contact { padding: 140px 0 0; background: var(--pp-light); }
+.pp-contact { padding: 140px 0; background: var(--pp-white); }
 .pp-contact__box {
   position: relative; overflow: hidden;
   background: var(--pp-red); color: #fff; border-radius: calc(var(--pp-radius) * 1.6);
@@ -531,7 +531,7 @@ figure { margin: 0; }
   .pp-hero__badge { bottom: 0; transform: scale(.88); transform-origin: left bottom; }
   .pp-scroll-hint { display: none; }
   .pp-services, .pp-about, .pp-stores, .pp-faq { padding: 88px 0; }
-  .pp-contact { padding: 88px 0 0; }
+  .pp-contact { padding: 88px 0; }
   .pp-stores__grid { grid-template-columns: 1fr; }
   .pp-footer__cols { grid-template-columns: 1fr; gap: 32px; }
   .pp-faq__answer p { padding-right: 0; }
