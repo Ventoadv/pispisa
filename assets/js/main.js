@@ -387,7 +387,7 @@
   gsap.from('.pp-contact__box', { y: 80, scale: .96, opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: '.pp-contact', start: 'top 85%' } });
   gsap.to('.pp-contact__icon', { rotate: 40, ease: 'none', scrollTrigger: { trigger: '.pp-contact', start: 'top bottom', end: 'bottom top', scrub: true } });
 
-  /* ---------- Categorie: il carosello scorre in orizzontale seguendo lo scroll della pagina (desktop con mouse) ---------- */
+  /* ---------- Categorie: sezione bloccata, lo scroll muove il carosello in orizzontale (desktop con mouse) ---------- */
   var catsMM = gsap.matchMedia();
   catsMM.add('(min-width: 1025px) and (hover: hover)', function () {
     var cats = document.querySelector('.pp-cats');
@@ -398,10 +398,13 @@
     var state = { offset: 0 }, prog = 0;
     var max = function () { return vp.scrollWidth - vp.clientWidth; };
     var apply = function () { vp.scrollLeft = Math.min(Math.max(prog * max() + state.offset, 0), max()); };
+    /* La sezione si blocca al centro dello schermo: lo scroll muove solo il carosello finché non arriva all'ultima card */
     var st = ScrollTrigger.create({
-      trigger: cats, start: 'top 85%', end: 'bottom 15%', scrub: true,
+      trigger: cats, start: 'center center', end: function () { return '+=' + Math.max(max(), 1); },
+      pin: true, scrub: true, invalidateOnRefresh: true, anticipatePin: 1,
       onUpdate: function (self) { prog = self.progress; apply(); }
     });
+    ScrollTrigger.sort(); ScrollTrigger.refresh();
     window.ppCatsStep = function (px) {
       var m = max(), base = prog * m;
       var target = Math.min(Math.max(vp.scrollLeft + px, 0), m) - base;
