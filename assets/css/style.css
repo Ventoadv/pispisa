@@ -525,7 +525,7 @@ html { overflow-x: clip; }
 
 /* ---------- 1b. Categorie (carosello sotto la hero) ---------- */
 /* Fascia grigio chiaro sfumata dietro al carosello: parte dal bianco, si scurisce sotto le card e torna bianca */
-.pp-cats { background: linear-gradient(180deg, #fff 0%, var(--pp-light) 38%, #EDEDED 72%, #fff 100%); padding: 56px 0 32px; position: relative; z-index: 1; }
+.pp-cats { background: linear-gradient(180deg, #fff 0%, var(--pp-light) 38%, #EDEDED 72%, #fff 100%); padding: 56px 0 104px; position: relative; z-index: 1; }
 /* Gallery occhiali: still life su fondo neutro, 3 colonne in formato orizzontale */
 .pp-gallery { background: #fff; padding: 24px 0 32px; }
 /* Intro della gallery prodotti: stessa griglia dell'intestazione Servizi */
@@ -589,13 +589,13 @@ html.pp-lightbox-open { overflow: hidden; }
 .pp-cats__viewport { overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; margin: -24px calc(var(--pp-gutter) * -1) -48px; padding: 24px var(--pp-gutter) 48px; scroll-padding-inline: var(--pp-gutter); overscroll-behavior-x: contain; }
 .pp-cats__viewport::-webkit-scrollbar { display: none; }
 .pp-cats__track { list-style: none; margin: 0; padding: 0; display: flex; gap: 16px; width: max-content; }
-.pp-cats__item { scroll-snap-align: start; flex: none; width: clamp(240px, 22vw, 290px); }
-.pp-cats__card { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; padding: 32px 26px 28px; border: 1px solid var(--pp-line); border-radius: var(--pp-radius); background: #fff; color: var(--pp-ink); transition: transform .5s var(--pp-ease), box-shadow .5s var(--pp-ease), border-color .3s; }
+.pp-cats__item { scroll-snap-align: start; flex: none; width: clamp(280px, 28vw, 370px); }
+.pp-cats__card { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; padding: 48px 30px 40px; border: 1px solid var(--pp-line); border-radius: var(--pp-radius); background: #fff; color: var(--pp-ink); transition: transform .5s var(--pp-ease), box-shadow .5s var(--pp-ease), border-color .3s; }
 .pp-cats__icon { flex: none; color: var(--pp-red); display: grid; place-items: center; transition: transform .5s var(--pp-ease); }
-.pp-cats__icon svg { width: 64px; height: 64px; }
+.pp-cats__icon svg { width: 136px; height: 136px; margin: -14px 0; }
 .pp-cats__text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.pp-cats__text strong { font-family: var(--pp-font-head); font-weight: 600; font-size: 19px; line-height: 1.2; }
-.pp-cats__text span { font-size: 14px; color: var(--pp-text); line-height: 1.35; }
+.pp-cats__text strong { font-family: var(--pp-font-head); font-weight: 600; font-size: 22px; line-height: 1.2; }
+.pp-cats__text span { font-size: 15px; color: var(--pp-text); line-height: 1.4; }
 .pp-cats__arrow { position: absolute; top: 26px; right: 26px; width: 28px; height: 28px; border-radius: 50%; background: var(--pp-red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 14px no-repeat; opacity: 0; transform: translateX(-6px); transition: opacity .4s, transform .5s var(--pp-ease); }
 @media (hover: hover) {
   .pp-cats__card:hover { transform: translateY(-4px); border-color: transparent; box-shadow: 0 20px 40px -24px rgba(0,0,0,.35); }
@@ -603,10 +603,10 @@ html.pp-lightbox-open { overflow: hidden; }
   .pp-cats__card:hover .pp-cats__arrow { opacity: 1; transform: none; }
 }
 @media (max-width: 767px) {
-  .pp-cats { padding: 40px 0 24px; }
+  .pp-cats { padding: 40px 0 64px; }
   .pp-cats__nav { display: none; }
-  .pp-cats__item { width: 66vw; max-width: 280px; }
-  .pp-cats__icon svg { width: 56px; height: 56px; }
+  .pp-cats__item { width: 74vw; max-width: 320px; }
+  .pp-cats__icon svg { width: 112px; height: 112px; margin: -10px 0; }
 }
 .pp-hero__title .pp-accent { white-space: nowrap; }
 /* Sfondo hero: la stessa foto della maschera, in scala di grigio al 10% (Elementor: Sfondo immagine + Overlay, oppure CSS personalizzato) */
