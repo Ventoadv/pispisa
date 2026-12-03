@@ -277,7 +277,8 @@ figure { margin: 0; }
 .pp-services__progress { height: 3px; background: var(--pp-line); border-radius: 3px; overflow: hidden; max-width: 320px; }
 .pp-services__progress span { display: block; height: 100%; width: 100%; background: var(--pp-red); transform-origin: left; transform: scaleX(0); }
 .pp-services__viewport { overflow: hidden; }
-.pp-services__track { display: flex; gap: 24px; padding-inline: max(var(--pp-gutter), calc((100vw - var(--pp-container)) / 2 + var(--pp-gutter))); width: max-content; will-change: transform; }
+/* Carosello servizi a tutta larghezza: la prima card parte dal bordo sinistro della pagina */
+.pp-services__track { display: flex; gap: 24px; padding-inline: 16px; width: max-content; will-change: transform; }
 .pp-card {
   position: relative; flex: none; width: clamp(280px, 26vw, 360px);
   border-radius: var(--pp-radius); background: var(--pp-soft); overflow: hidden;
@@ -451,7 +452,7 @@ figure { margin: 0; }
 }
 /* Servizi su touch / schermi stretti: carosello swipe nativo con scroll-snap */
 @media (max-width: 1024px), (hover: none) {
-  .pp-services__viewport { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pp-gutter); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .pp-services__viewport { overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .pp-services__viewport::-webkit-scrollbar { display: none; }
   .pp-card { scroll-snap-align: start; }
   .pp-services__track { padding-block: 20px 70px; }
