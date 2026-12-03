@@ -66,7 +66,7 @@
   function setMenu(open, viaKeyboard) {
     if (!menu) return;
     var bg = menu.querySelector('.pp-menu__bg');
-    var items = menu.querySelectorAll('.pp-menu__nav a, .pp-menu__aside > *');
+    var items = menu.querySelectorAll('.pp-menu__nav a, .pp-menu__aside > *, .pp-menu__cats');
     document.body.classList.toggle('is-menu-open', open);
     root.classList.toggle('is-menu-lock', open);
     burger.setAttribute('aria-expanded', String(open));
@@ -162,6 +162,32 @@
     };
     walk(el);
     return el.querySelectorAll('.w > span');
+  }
+
+  /* ---------- PAGINE INTERNE (approfondimenti, blog, articoli): ingressi semplici, niente hero animata ---------- */
+  if (!document.querySelector('.pp-hero')) {
+    var enter = function (targets, vars) {
+      gsap.fromTo(targets, { y: 50, opacity: 0, transition: 'none' }, Object.assign({ y: 0, opacity: 1, duration: 1.1, ease: 'expo.out', clearProps: 'transform,opacity,transition' }, vars || {}));
+    };
+    enter('.pp-page-hero__text > *, .pp-blog-hero .pp-crumbs, .pp-blog-hero__grid > *, .pp-article__head > *', { stagger: .07, delay: .1 });
+    if (document.querySelector('.pp-page-hero__media')) {
+      gsap.from('.pp-page-hero__img', { scale: .86, opacity: 0, duration: 1.5, ease: 'expo.out', delay: .2 });
+      gsap.from('.pp-page-hero__badge', { scale: 0, rotate: -90, duration: 1.2, ease: 'back.out(1.6)', delay: .7 });
+    }
+    if (document.querySelector('.pp-article__cover')) gsap.from('.pp-article__cover img', { y: 60, opacity: 0, duration: 1.3, ease: 'expo.out', delay: .35 });
+    if (document.querySelector('.pp-post-card--big')) enter('.pp-post-card--big', { delay: .3 });
+    gsap.utils.toArray('.pp-reveal, .pp-section-head > *, .pp-faq__intro > *').forEach(function (el) {
+      enter(el, { scrollTrigger: { trigger: el, start: 'top 88%' } });
+    });
+    ScrollTrigger.batch('.pp-stagger', {
+      start: 'top 90%', once: true,
+      onEnter: function (els) { enter(els, { stagger: .08 }); }
+    });
+    gsap.set('.pp-stagger', { opacity: 0 });
+    gsap.from('.pp-contact__box', { y: 80, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.pp-contact', start: 'top 80%' } });
+    gsap.from('.pp-footer__cols > div', { y: 30, opacity: 0, duration: 1, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: '.pp-footer', start: 'top 85%' } });
+    window.addEventListener('load', function () { ScrollTrigger.refresh(); });
+    return;
   }
 
   /* ---------- HERO: intro ---------- */
@@ -601,5 +627,24 @@
     if (e.key === 'Escape') close();
     else if (e.key === 'ArrowLeft') show(idx - 1);
     else if (e.key === 'ArrowRight') show(idx + 1);
+  });
+})();
+
+/* ---------- Blog: filtro per argomento (Elementor: filtro del widget Loop Grid) ---------- */
+(function () {
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.pp-filter'));
+  if (!btns.length) return;
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.pp-blog .pp-post-card'));
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.dataset.filter;
+      btns.forEach(function (o) { var on = o === b; o.classList.toggle('is-active', on); o.setAttribute('aria-pressed', String(on)); });
+      var shown = [];
+      cards.forEach(function (c) { var ok = f === '*' || c.dataset.cat === f; c.hidden = !ok; if (ok) shown.push(c); });
+      if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        gsap.fromTo(shown, { y: 24, opacity: 0, transition: 'none' }, { y: 0, opacity: 1, duration: .6, stagger: .06, ease: 'expo.out', clearProps: 'transform,opacity,transition' });
+      }
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    });
   });
 })();

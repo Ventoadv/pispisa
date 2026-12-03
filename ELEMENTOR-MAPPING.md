@@ -69,3 +69,13 @@ Icone delle sezioni prodotti e servizi:
 ## Da fornire / verificare
 - Foto reali (le immagini in `assets/img/*.jpg` sono segnaposto con l'etichetta del soggetto previsto).
 - P.IVA, link Instagram/YouTube/LinkedIn, testi FAQ definitivi.
+
+## Menu: categorie con icone
+Nel menu off-canvas, sotto voci e negozi, la riga `pp-menu__cats`: 5 Icon Box (icone del set sottile) dentro "lenti" circolari di vetro unite da un tratteggio, come una montatura. In Elementor: Container a 5 colonne con Icon Box + classe `pp-menu__cat`; l'animazione di disegno del tratto è solo CSS.
+
+## Pagine interne e blog
+Generate da `tools/genera-pagine.py` (testi in `tools/contenuti.py`), con header, menu, form contatti e footer copiati dalla home.
+- Approfondimenti (template unico, in Elementor una pagina per servizio con lo stesso layout salvato come template):
+  `esame-della-vista`, `occhiali-da-vista`, `occhiali-da-sole`, `lenti-a-contatto`, `laboratorio`, `myocare`, `ipovisione`, `ortottica` (.html).
+  Sezioni: hero 2 colonne (breadcrumb, H1, CTA, immagine con maschera logo e icona in badge di vetro), intro 2 colonne, "Cosa trovi da noi" (4 Icon Box su nero), "Come funziona" (4 step), FAQ (accordion), "Scopri anche" (3 link), form contatti.
+- Blog "Punto di vista": `punto-di-vista.html` = Theme Builder > Archivio (Loop Grid con filtro per categoria, primo articolo in evidenza); `articolo-*.html` = Theme Builder > Articolo singolo (Post Content, autore, 3 articoli correlati).
