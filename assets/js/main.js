@@ -11,6 +11,12 @@
   var root = document.documentElement;
   var header = document.querySelector('.pp-header');
 
+  /* Anteprima gallery alternativa (ritratti con occhiali): aggiungere ?galleria=modelli all'indirizzo */
+  if (/[?&]galleria=modelli\b/.test(location.search)) {
+    var gStill = document.querySelector('.pp-gallery--still'), gMod = document.querySelector('.pp-gallery--modelli');
+    if (gStill && gMod) { gStill.hidden = true; gMod.hidden = false; }
+  }
+
   var yearEl = document.querySelector('[data-year]');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
@@ -306,7 +312,7 @@
 
   /* ---------- Reveal generici ---------- */
   /* Gallery occhiali: ingresso a cascata */
-  gsap.from('.pp-gallery__item', { y: 50, opacity: 0, duration: 1.1, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: '.pp-gallery__grid', start: 'top 88%' } });
+  gsap.from('.pp-gallery:not([hidden]) .pp-gallery__item', { y: 50, opacity: 0, duration: 1.1, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: '.pp-gallery:not([hidden]) .pp-gallery__grid', start: 'top 88%' } });
   gsap.utils.toArray('.pp-eyebrow:not(.pp-hero__eyebrow), .pp-h2, .pp-section-head__lead, .pp-about__text, .pp-services__head-right p, .pp-faq__intro p, .pp-faq__intro .pp-btn, .pp-about__content > .pp-btn').forEach(function (el) {
     gsap.from(el, { y: 40, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } });
   });
