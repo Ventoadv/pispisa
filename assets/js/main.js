@@ -387,6 +387,20 @@
   gsap.from('.pp-contact__box', { y: 80, scale: .96, opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: '.pp-contact', start: 'top 85%' } });
   gsap.to('.pp-contact__icon', { rotate: 40, ease: 'none', scrollTrigger: { trigger: '.pp-contact', start: 'top bottom', end: 'bottom top', scrub: true } });
 
+  /* ---------- Categorie: il carosello scorre in orizzontale seguendo lo scroll della pagina (desktop con mouse) ---------- */
+  var catsMM = gsap.matchMedia();
+  catsMM.add('(min-width: 1025px) and (hover: hover)', function () {
+    var cats = document.querySelector('.pp-cats');
+    var vp = document.querySelector('.pp-cats__viewport');
+    if (!cats || !vp) return;
+    cats.classList.add('is-scroll-linked');
+    var st = ScrollTrigger.create({
+      trigger: cats, start: 'top 85%', end: 'bottom 15%', scrub: true,
+      onUpdate: function (self) { vp.scrollLeft = self.progress * (vp.scrollWidth - vp.clientWidth); }
+    });
+    return function () { st.kill(); cats.classList.remove('is-scroll-linked'); vp.scrollLeft = 0; };
+  });
+
   /* ---------- Footer ---------- */
   gsap.from('.pp-footer__cols > div', { y: 30, opacity: 0, duration: 1, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: '.pp-footer', start: 'top 85%' } });
 

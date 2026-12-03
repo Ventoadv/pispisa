@@ -589,6 +589,9 @@ html.pp-lightbox-open { overflow: hidden; }
 /* Padding verticale ampio (compensato dai margini negativi) perché l'ombra al passaggio del mouse non venga tagliata */
 .pp-cats__viewport { overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; margin: -24px calc(var(--pp-gutter) * -1) -48px; padding: 24px var(--pp-gutter) 48px; scroll-padding-inline: var(--pp-gutter); overscroll-behavior-x: contain; }
 .pp-cats__viewport::-webkit-scrollbar { display: none; }
+/* Desktop: lo scorrimento orizzontale segue lo scroll della pagina (JS), quindi niente snap né frecce */
+.pp-cats.is-scroll-linked .pp-cats__viewport { scroll-snap-type: none; scroll-behavior: auto; }
+.pp-cats.is-scroll-linked .pp-cats__nav { display: none; }
 .pp-cats__track { list-style: none; margin: 0; padding: 0; display: flex; gap: 16px; width: max-content; }
 .pp-cats__item { scroll-snap-align: start; flex: none; width: clamp(280px, 28vw, 370px); }
 .pp-cats__card { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; padding: 48px 30px 40px; border: 1px solid var(--pp-line); border-radius: var(--pp-radius); background: #fff; color: var(--pp-ink); transition: transform .5s var(--pp-ease), box-shadow .5s var(--pp-ease), border-color .3s; }
