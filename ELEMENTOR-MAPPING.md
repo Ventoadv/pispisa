@@ -21,6 +21,7 @@ Breakpoint: tablet 1024, mobile 767 (uguali ai default Elementor).
 ## Logo e maschere
 - `assets/img/logo-pispisa.svg` (rosso, due righe) e `logo-pispisa-white.svg` (bianco, per sfondi scuri): logo ufficiale, da usare in Site Logo. Convertiti dagli EPS forniti dal cliente, con il rosso portato a #E30613.
 - `assets/img/logo-icon.svg` (rosso) e `logo-icon-white.svg`: icona ufficiale "l'O" vettoriale, da usare come Icona SVG personalizzata.
+- Icone: la homepage usa il set a tratto sottile `assets/icons/alt/icons-alt.svg` (griglia 48, tratto 1.3). In Elementor caricare i singoli file `assets/icons/alt/ic-*.svg` come Icona SVG personalizzata. Il vecchio set `assets/icons/icons.svg` resta solo come riferimento.
 - `assets/img/logo-mask.svg`: sagoma ricavata dall'icona ufficiale (apostrofo + O piena, senza la "l"). In Elementor: widget **Immagine > Stile > Maschera > Forma: Personalizzata** → caricare `logo-mask.svg`, Dimensione: Adatta, Posizione: Centro. Stesso effetto della classe `.pp-mask`.
 
 ## Sezioni
