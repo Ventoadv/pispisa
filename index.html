@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;1,600&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=65">
+  <link rel="stylesheet" href="assets/css/style.css?v=67">
 </head>
 <body>
 
@@ -515,6 +515,21 @@
     </div>
   </section>
 
+  <!-- ============ INTERRUZIONE 3 ============ -->
+  <section class="el-section pp-break pp-break--short pp-break--center" data-el="container full width · Sfondo immagine + overlay scuro · contenuto centrato">
+    <div class="pp-break__bg" style="background-image:url('assets/img/getty/break-espositore-1306196833.jpg')"></div>
+    <div class="pp-break__overlay pp-break__overlay--dark"></div>
+    <div class="pp-container pp-break__content">
+      <p class="pp-break__quote pp-split">Esperienza, innovazione e personalizzazione per una visione perfetta.</p>
+      <div class="pp-break__ctas" data-el="container (riga) · 2 pulsanti">
+        <a class="pp-btn pp-btn--primary" href="#servizi" data-el="button">Scopri i servizi</a>
+        <a class="pp-btn pp-btn--outline-light" href="#punti-vendita" data-el="button">Trova il negozio
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- ===================== RECENSIONI GOOGLE =====================
        Elementor: widget recensioni Google (es. Trustindex) oppure Testimonial Carousel. -->
   <section class="el-section pp-reviews" id="recensioni" data-el="container · recensioni Google">
@@ -565,18 +580,25 @@
     </div>
   </section>
 
-  <!-- ============ INTERRUZIONE 3 ============ -->
-  <section class="el-section pp-break pp-break--short pp-break--center" data-el="container full width · Sfondo immagine + overlay scuro · contenuto centrato">
-    <div class="pp-break__bg" style="background-image:url('assets/img/getty/break-espositore-1306196833.jpg')"></div>
-    <div class="pp-break__overlay pp-break__overlay--dark"></div>
-    <div class="pp-container pp-break__content">
-      <p class="pp-break__quote pp-split">Esperienza, innovazione e personalizzazione per una visione perfetta.</p>
-      <div class="pp-break__ctas" data-el="container (riga) · 2 pulsanti">
-        <a class="pp-btn pp-btn--primary" href="#servizi" data-el="button">Scopri i servizi</a>
-        <a class="pp-btn pp-btn--outline-light" href="#punti-vendita" data-el="button">Trova il negozio
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
+  <!-- ============ 6. CTA CONTATTI ============ -->
+  <section class="el-section pp-contact" id="contatti" data-el="container">
+    <div class="pp-container pp-contact__box">
+      <svg class="pp-contact__icon" aria-hidden="true"><use href="#pp-logo-icon"/></svg>
+      <div class="pp-contact__text">
+        <p class="pp-eyebrow pp-eyebrow--light">Pronto a tornare a vedere bene?</p>
+        <h2 class="pp-h2">Prenota la tua visita</h2>
+        <p>Scegli il negozio più vicino e chiamaci, oppure lascia i tuoi dati e ti richiamiamo noi.</p>
       </div>
+      <form class="pp-form" data-el="form (Elementor Pro) o Fluent Forms" onsubmit="event.preventDefault();this.classList.add('is-sent')">
+        <label><span>Nome e cognome</span><input type="text" name="nome" required autocomplete="name"></label>
+        <label><span>Telefono</span><input type="tel" name="telefono" required autocomplete="tel"></label>
+        <label><span>Negozio</span>
+          <select name="sede"><option>Oristano · Via Umberto I</option><option>Oristano · Viale Diaz</option></select>
+        </label>
+        <label class="pp-form__check"><input type="checkbox" required> <span>Ho letto la <a href="#">privacy policy</a></span></label>
+        <button class="pp-btn pp-btn--light" type="submit">Richiamami</button>
+        <p class="pp-form__ok">Grazie! Ti richiameremo al più presto.</p>
+      </form>
     </div>
   </section>
 
@@ -616,28 +638,6 @@
           <div class="pp-faq__answer"><p>Non sempre: i nostri optometristi possono misurare la tua vista. Se emergono situazioni che richiedono un approfondimento medico, ti indirizziamo all'oculista.</p></div>
         </details>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ 6. CTA CONTATTI ============ -->
-  <section class="el-section pp-contact" id="contatti" data-el="container">
-    <div class="pp-container pp-contact__box">
-      <svg class="pp-contact__icon" aria-hidden="true"><use href="#pp-logo-icon"/></svg>
-      <div class="pp-contact__text">
-        <p class="pp-eyebrow pp-eyebrow--light">Pronto a tornare a vedere bene?</p>
-        <h2 class="pp-h2">Prenota la tua visita</h2>
-        <p>Scegli il negozio più vicino e chiamaci, oppure lascia i tuoi dati e ti richiamiamo noi.</p>
-      </div>
-      <form class="pp-form" data-el="form (Elementor Pro) o Fluent Forms" onsubmit="event.preventDefault();this.classList.add('is-sent')">
-        <label><span>Nome e cognome</span><input type="text" name="nome" required autocomplete="name"></label>
-        <label><span>Telefono</span><input type="tel" name="telefono" required autocomplete="tel"></label>
-        <label><span>Negozio</span>
-          <select name="sede"><option>Oristano · Via Umberto I</option><option>Oristano · Viale Diaz</option></select>
-        </label>
-        <label class="pp-form__check"><input type="checkbox" required> <span>Ho letto la <a href="#">privacy policy</a></span></label>
-        <button class="pp-btn pp-btn--light" type="submit">Richiamami</button>
-        <p class="pp-form__ok">Grazie! Ti richiameremo al più presto.</p>
-      </form>
     </div>
   </section>
 

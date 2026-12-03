@@ -385,7 +385,7 @@ figure { margin: 0; }
 /* ==========================================================
    RECENSIONI GOOGLE
    ========================================================== */
-.pp-reviews { padding: 0 0 140px; overflow: hidden; }
+.pp-reviews { padding: 140px 0; overflow: hidden; }
 .pp-reviews .pp-section-head { margin-bottom: 48px; }
 .pp-reviews__score { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 20px; }
 .pp-reviews__num { font-family: var(--pp-font-head); font-weight: 600; font-size: 64px; line-height: 1; color: var(--pp-ink); letter-spacing: -.03em; }
@@ -405,7 +405,7 @@ figure { margin: 0; }
 .pp-review__author strong { display: block; color: var(--pp-ink); font-family: var(--pp-font-head); font-weight: 600; font-size: 15px; }
 .pp-review__avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--pp-red); color: #fff; display: grid; place-items: center; font-family: var(--pp-font-head); font-weight: 600; font-size: 17px; flex: none; }
 @media (max-width: 1024px) {
-  .pp-reviews { padding-bottom: 88px; }
+  .pp-reviews { padding: 88px 0; }
   .pp-reviews__score .pp-btn { margin-left: 0; }
   .pp-review { flex-basis: 78vw; max-width: 340px; }
 }
@@ -438,7 +438,7 @@ figure { margin: 0; }
 /* ==========================================================
    CTA CONTATTI
    ========================================================== */
-.pp-contact { padding: 0 0 140px; background: var(--pp-light); }
+.pp-contact { padding: 140px 0 0; background: var(--pp-light); }
 .pp-contact__box {
   position: relative; overflow: hidden;
   background: var(--pp-red); color: #fff; border-radius: calc(var(--pp-radius) * 1.6);
@@ -531,7 +531,7 @@ figure { margin: 0; }
   .pp-hero__badge { bottom: 0; transform: scale(.88); transform-origin: left bottom; }
   .pp-scroll-hint { display: none; }
   .pp-services, .pp-about, .pp-stores, .pp-faq { padding: 88px 0; }
-  .pp-contact { padding-bottom: 88px; }
+  .pp-contact { padding: 88px 0 0; }
   .pp-stores__grid { grid-template-columns: 1fr; }
   .pp-footer__cols { grid-template-columns: 1fr; gap: 32px; }
   .pp-faq__answer p { padding-right: 0; }
