@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;1,600&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=49">
+  <link rel="stylesheet" href="assets/css/style.css?v=50">
 </head>
 <body>
 
@@ -189,7 +189,22 @@
   </section>
 
   <!-- ============ GALLERY OCCHIALI (Elementor: widget Galleria di base / Galleria immagini, 3 colonne) ============ -->
-  <section class="el-section pp-gallery pp-gallery--still" aria-label="Gallery occhiali" data-el="container · gallery 3 colonne">
+  <!-- Intro gallery prodotti: stessa impaginazione dell'intestazione Servizi -->
+  <section class="el-section pp-gallery-intro" data-el="container 2 colonne">
+    <div class="pp-container pp-gallery-intro__head">
+      <div>
+        <p class="pp-eyebrow" data-el="text-editor">Le nostre collezioni</p>
+        <h2 class="pp-h2" data-el="heading (H2)">Occhiali da sole <br>dei grandi marchi</h2>
+      </div>
+      <div class="pp-gallery-intro__right">
+        <p data-el="text-editor">Dalle icone senza tempo come Aviator, Wayfarer e Clubmaster alle ultime collezioni: ti aiutiamo a scegliere la montatura giusta per il tuo viso e la personalizziamo con lenti graduate o polarizzate.</p>
+        <div class="pp-gallery-intro__line" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Variante gallery: occhiali da vista still life (anteprima con ?galleria=still) -->
+  <section class="el-section pp-gallery pp-gallery--still" aria-label="Gallery occhiali" data-el="container · gallery 3 colonne (variante)" hidden>
     <div class="pp-container">
       <div class="pp-gallery__grid" data-el="gallery">
         <figure class="pp-gallery__item" data-el="image (gallery)">
@@ -214,24 +229,24 @@
     </div>
   </section>
 
-  <!-- Variante gallery: occhiali da sole, griglia a mosaico (anteprima con ?galleria=sole) -->
-  <section class="el-section pp-gallery pp-gallery--sole" aria-label="Gallery occhiali da sole" data-el="container · gallery a mosaico (variante)" hidden>
+  <!-- Gallery prodotti: occhiali da sole Ray-Ban a mosaico (versione predefinita) -->
+  <section class="el-section pp-gallery pp-gallery--sole" aria-label="Occhiali da sole Ray-Ban" data-el="container · gallery a mosaico">
     <div class="pp-container">
       <div class="pp-gallery__grid pp-gallery__grid--bento" data-el="gallery">
         <figure class="pp-gallery__item pp-gallery__item--big" data-el="image (gallery)">
-          <picture><source srcset="assets/img/gallery-sole/sole-1.webp" type="image/webp"><img src="assets/img/gallery-sole/sole-1.jpg" alt="Occhiali da sole squadrati in tartaruga con lenti marroni su fondo bianco" width="1600" height="1067" loading="lazy" decoding="async"></picture>
+          <picture><source srcset="assets/img/gallery-sole/rayban-aviator.webp" type="image/webp"><img src="assets/img/gallery-sole/rayban-aviator.jpg" alt="Ray-Ban Aviator Classic in oro con lenti verdi G-15" width="1440" height="960" loading="lazy" decoding="async"></picture>
         </figure>
         <figure class="pp-gallery__item" data-el="image (gallery)">
-          <picture><source srcset="assets/img/gallery-sole/sole-2.webp" type="image/webp"><img src="assets/img/gallery-sole/sole-2.jpg" alt="Occhiali da sole neri con lenti a specchio blu e aste in legno" width="900" height="600" loading="lazy" decoding="async"></picture>
+          <picture><source srcset="assets/img/gallery-sole/rayban-wayfarer.webp" type="image/webp"><img src="assets/img/gallery-sole/rayban-wayfarer.jpg" alt="Ray-Ban Original Wayfarer nero con lenti verdi G-15" width="900" height="600" loading="lazy" decoding="async"></picture>
         </figure>
         <figure class="pp-gallery__item" data-el="image (gallery)">
-          <picture><source srcset="assets/img/gallery-sole/sole-3.webp" type="image/webp"><img src="assets/img/gallery-sole/sole-3.jpg" alt="Occhiali da sole esagonali in metallo nero con lenti sfumate" width="900" height="600" loading="lazy" decoding="async"></picture>
+          <picture><source srcset="assets/img/gallery-sole/rayban-clubmaster.webp" type="image/webp"><img src="assets/img/gallery-sole/rayban-clubmaster.jpg" alt="Ray-Ban Clubmaster tartarugato e oro con lenti verdi G-15" width="900" height="600" loading="lazy" decoding="async"></picture>
         </figure>
         <figure class="pp-gallery__item" data-el="image (gallery)">
-          <picture><source srcset="assets/img/gallery-sole/sole-4.webp" type="image/webp"><img src="assets/img/gallery-sole/sole-4.jpg" alt="Occhiali da sole cat-eye in tartaruga con lenti marroni" width="900" height="600" loading="lazy" decoding="async"></picture>
+          <picture><source srcset="assets/img/gallery-sole/rayban-erika.webp" type="image/webp"><img src="assets/img/gallery-sole/rayban-erika.jpg" alt="Ray-Ban Erika nero con lenti polarizzate verdi" width="900" height="600" loading="lazy" decoding="async"></picture>
         </figure>
         <figure class="pp-gallery__item" data-el="image (gallery)">
-          <picture><source srcset="assets/img/gallery-sole/sole-5.webp" type="image/webp"><img src="assets/img/gallery-sole/sole-5.jpg" alt="Occhiali da sole a farfalla blu con lenti sfumate su fondo bianco" width="900" height="600" loading="lazy" decoding="async"></picture>
+          <picture><source srcset="assets/img/gallery-sole/rayban-justin.webp" type="image/webp"><img src="assets/img/gallery-sole/rayban-justin.jpg" alt="Ray-Ban Justin havana con lenti polarizzate grigio scuro" width="900" height="600" loading="lazy" decoding="async"></picture>
         </figure>
       </div>
     </div>
@@ -591,6 +606,6 @@
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
-<script src="assets/js/main.js?v=50"></script>
+<script src="assets/js/main.js?v=51"></script>
 </body>
 </html>

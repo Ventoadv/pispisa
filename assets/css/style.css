@@ -434,7 +434,7 @@ figure { margin: 0; }
    ========================================================== */
 @media (max-width: 1024px) {
   .pp-header__label, .pp-header__phone span { display: none; }
-  .pp-hero__grid, .pp-about__grid, .pp-faq__grid, .pp-contact__box, .pp-break__content--split, .pp-services__head, .pp-section-head { grid-template-columns: 1fr; }
+  .pp-hero__grid, .pp-about__grid, .pp-faq__grid, .pp-contact__box, .pp-break__content--split, .pp-services__head, .pp-section-head, .pp-gallery-intro__head { grid-template-columns: 1fr; }
   .pp-hero { min-height: auto; }
   .pp-hero__media { order: -1; max-width: 420px; margin: 24px auto 8px; width: 100%; }
   .pp-faq__intro { position: static; }
@@ -528,6 +528,11 @@ html { overflow-x: clip; }
 .pp-cats { background: linear-gradient(180deg, #fff 0%, var(--pp-light) 38%, #EDEDED 72%, #fff 100%); padding: 56px 0 32px; position: relative; z-index: 1; }
 /* Gallery occhiali: still life su fondo neutro, 3 colonne in formato orizzontale */
 .pp-gallery { background: #fff; padding: 24px 0 32px; }
+/* Intro della gallery prodotti: stessa griglia dell'intestazione Servizi */
+.pp-gallery-intro { background: #fff; padding: 88px 0 40px; }
+.pp-gallery-intro__head { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; }
+.pp-gallery-intro__right p { max-width: 46ch; margin-bottom: 24px; }
+.pp-gallery-intro__line { height: 3px; max-width: 320px; background: var(--pp-line); border-radius: 3px; }
 .pp-gallery[hidden] { display: none; }
 .pp-gallery__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .pp-gallery__item { margin: 0; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--pp-radius); background: var(--pp-light); }
@@ -539,6 +544,8 @@ html { overflow-x: clip; }
 .pp-gallery__grid--bento .pp-gallery__item--big { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
 @media (max-width: 767px) {
   .pp-gallery { padding: 16px 0 24px; }
+  .pp-gallery-intro { padding: 56px 0 24px; }
+  .pp-gallery-intro__head { gap: 20px; }
   .pp-gallery__grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .pp-gallery__grid--bento .pp-gallery__item--big { grid-row: span 1; aspect-ratio: 3 / 2; }
 }
