@@ -98,6 +98,8 @@ figure { margin: 0; }
 .pp-btn--dark { --bg: var(--pp-black); --bd: var(--pp-black); --hover: var(--pp-red); }
 .pp-btn--light { --bg: #fff; --fg: var(--pp-ink); --bd: #fff; --hover: var(--pp-ink); }
 .pp-btn--light:hover { color: #fff; }
+.pp-btn--outline-light { --bg: transparent; --fg: #fff; --bd: rgba(255,255,255,.7); --hover: #fff; }
+.pp-btn--outline-light:hover { color: var(--pp-ink); }
 .pp-link { font-family: var(--pp-font-head); font-weight: 600; font-size: 14px; color: var(--pp-ink); border-bottom: 2px solid var(--pp-red); padding-bottom: 2px; }
 
 /* ---------- Logo mask (Elementor: Immagine > Maschera > Personalizzata) ---------- */
@@ -327,6 +329,11 @@ figure { margin: 0; }
 .pp-break--short .pp-break__quote { max-width: 24ch; font-size: clamp(28px, 4vw, 56px); font-weight: 600; }
 .pp-break__content--split { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: end; }
 .pp-break__side p { font-size: 18px; color: rgba(255,255,255,.9); max-width: 40ch; margin-bottom: 28px; }
+/* Interruzione con contenuto centrato e due CTA */
+.pp-break--center .pp-break__content { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.pp-break--center .pp-break__quote { margin-inline: auto; }
+.pp-break--center .pp-break__overlay--black { background: radial-gradient(90% 90% at 50% 50%, rgba(0,0,0,.72) 0%, rgba(0,0,0,.5) 100%); }
+.pp-break__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 40px; }
 
 /* ==========================================================
    CHI SIAMO

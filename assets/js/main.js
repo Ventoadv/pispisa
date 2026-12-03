@@ -333,7 +333,7 @@
   gsap.utils.toArray('.pp-break').forEach(function (sec) {
     var bg = sec.querySelector('.pp-break__bg');
     gsap.fromTo(bg, { yPercent: -12 }, { yPercent: 12, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.from(sec.querySelectorAll('.pp-break__side > *, .pp-break__content > div > p:not(.pp-split)'), { y: 30, opacity: 0, duration: 1, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: sec, start: 'top 70%' } });
+    gsap.from(sec.querySelectorAll('.pp-break__side > *, .pp-break__content > div > p:not(.pp-split), .pp-break__ctas'), { y: 30, opacity: 0, duration: 1, stagger: .12, ease: 'expo.out', scrollTrigger: { trigger: sec, start: 'top 70%' } });
   });
 
   /* ---------- SERVIZI: carosello a scroll orizzontale (pin) solo desktop con mouse ---------- */
